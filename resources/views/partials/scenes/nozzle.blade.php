@@ -100,6 +100,11 @@
             <feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#000" flood-opacity=".55" />
         </filter>
         <filter id="nz-far" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="7" /></filter>
+        <radialGradient id="nz-inglow">
+            <stop offset="0" stop-color="#fff1b8" stop-opacity=".95" />
+            <stop offset=".45" stop-color="#ffc24a" stop-opacity=".6" />
+            <stop offset="1" stop-color="#ff9a3d" stop-opacity="0" />
+        </radialGradient>
     </defs>
 
     {{-- Backdrop --}}
@@ -243,6 +248,24 @@
                 <rect x="-78" y="-40" width="156" height="80" rx="10" fill="url(#nz-black)" />
                 <rect x="-70" y="-30" width="140" height="8" rx="4" fill="#fff" opacity=".18" />
             </g>
+        </g>
+
+        {{-- Fuel going in: a warm glow pulses in the filler and vapour rises off it --}}
+        <circle class="nz__inflow" cx="{{ $fx }}" cy="{{ $fy }}" r="34" fill="url(#nz-inglow)" />
+        <g class="nz__vapor" fill="none" stroke="#fff0dc" stroke-width="3" stroke-linecap="round">
+            @foreach ([-16, 2, 18] as $i => $dx)
+                <path d="M{{ $fx + $dx }} {{ $fy - 30 }}q-7-11 0-22q7-11 0-22" style="--i: {{ $i }}" />
+            @endforeach
+        </g>
+
+        {{-- Fuel gauge beside the fuel door: E to F, filling in step with the counter ring --}}
+        <g class="nz__gauge" transform="translate({{ $fx - 214 }} {{ $fy - 190 }})">
+            <rect width="176" height="36" rx="18" fill="#14110f" fill-opacity=".88" stroke="#ff7a3d" stroke-opacity=".55" stroke-width="1.5" />
+            <path d="M15 11h9v15h-9zM24 14h3l3 3v7a2 2 0 0 1-4 0v-4" fill="none" stroke="#ffc24a" stroke-width="2" stroke-linejoin="round" />
+            <text x="40" y="23" class="nz__gauge-label">E</text>
+            <rect x="56" y="14" width="92" height="8" rx="4" fill="#3a302b" />
+            <rect class="nz__gauge-bar" x="56" y="14" width="92" height="8" rx="4" fill="#ffc24a" />
+            <text x="155" y="23" class="nz__gauge-label">F</text>
         </g>
 
         {{-- The filler's front lip, drawn over the spout so the tip reads as inside the car --}}
