@@ -332,6 +332,8 @@
     [data-theme='dark'] .page-hero--light .page-hero__lede { color: rgb(246 241 234 / .84); }
     [data-theme='dark'] .scene--horizon { filter: brightness(.4) sepia(.35) saturate(1.4); }
     [data-theme='dark'] .scene--sustain { filter: brightness(.55) saturate(1.1); }
+    [data-theme='dark'] .scene--purpose { filter: brightness(.5) saturate(1.15); }
+    [data-theme='dark'] .page-hero .scene--purpose .pu__world { translate: 0 90px; }
 
     [data-theme='dark'] .timeline__track { background: repeating-linear-gradient(180deg, rgb(246 241 234 / .3) 0 14px, transparent 14px 26px); }
     [data-theme='dark'] .milestone__marker { -webkit-text-stroke-color: rgb(246 241 234 / .5); }

@@ -910,7 +910,7 @@
     .footer { position: relative; background: var(--ink); color: var(--paper); --fg: var(--paper); --fg-muted: rgb(246 241 234 / .7); --rule: rgb(246 241 234 / .14); }
     .footer__road { position: relative; height: 5rem; overflow: hidden; }
     .footer__road span { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--ignite), transparent); transform: translateX(-50%); }
-    .footer__inner { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-bottom: 4rem; }
+    .footer__inner { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-bottom: 1.75rem; }
     .footer__logo { display: block; width: 7.5rem; color: var(--paper); }
     .footer__tagline { margin: 1.5rem 0 .5rem; font: 400 1.1rem/1 var(--font-display); letter-spacing: .5em; text-transform: uppercase; color: var(--ignite-tint-2); }
     .footer__desc { margin: 0; max-width: 24rem; color: var(--fg-muted); }

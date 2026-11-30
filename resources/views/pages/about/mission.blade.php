@@ -1,6 +1,6 @@
 <x-layout :title="__('about.mission_label').' & '.__('about.vision_label').' | '.config('lifopu.company.name')" :description="__('company.mission')" page="about">
 
-    <x-page-hero :eyebrow="__('about.eyebrow')" :title="__('about.mission_label').' & '.__('about.vision_label')" :lede="__('about.title')" scene="horizon" ghost="Purpose" />
+    <x-page-hero :eyebrow="__('about.eyebrow')" :title="__('about.mission_label').' & '.__('about.vision_label')" :lede="__('about.title')" scene="purpose" ghost="Purpose" />
 
     {{-- Mission & vision, exact wording, with the key phrase emphasised --}}
     @php

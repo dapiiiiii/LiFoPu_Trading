@@ -33,7 +33,6 @@
                 <x-logo variant="stacked" title="" />
             </a>
             <p class="footer__tagline">{{ config('lifopu.company.tagline') }}</p>
-            <p class="footer__desc">{{ __('common.footer.description') }}</p>
         </div>
 
         <nav class="footer__col" aria-labelledby="footer-explore">

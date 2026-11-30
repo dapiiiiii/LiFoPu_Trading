@@ -254,6 +254,28 @@
         .page-hero .scene--nozzle .nz__subject { translate: none; }
     }
 
+    /* --- Mission & Vision: the route lights up toward the summit, the north star shines --- */
+    .scene--purpose .pu__route { stroke-dasharray: 1; animation: pu-route 14s ease-in-out infinite; }
+    .scene--purpose .pu__lane { animation: pu-lane 1.4s linear infinite; }
+    .scene--purpose .pu__rays { transform-origin: 1080px 140px; animation: pu-turn 40s linear infinite; }
+    .scene--purpose .pu__star { transform-origin: 1080px 140px; animation: pu-pulse 4s ease-in-out infinite; }
+    .scene--purpose .pu__flag { transform-origin: 1081px 210px; animation: pu-wave 1.8s ease-in-out infinite alternate; }
+    .scene--purpose .pu__tag { animation: pu-bob 5s ease-in-out infinite alternate; }
+    .scene--purpose .pu__tag--vision { animation-delay: -2.5s; }
+    .scene--purpose .pu__tag-text { font: 600 20px/1 var(--font-display); letter-spacing: .2em; text-transform: uppercase; fill: #fff7ea; }
+    .scene--purpose .pu__tag-text--dark { fill: #14110f; }
+    /* The route lights up from the foreground to the summit, then starts again. */
+    @keyframes pu-route { 0% { stroke-dashoffset: 1; } 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes pu-lane { to { stroke-dashoffset: -36; } }
+    @keyframes pu-turn { to { rotate: 360deg; } }
+    @keyframes pu-pulse { 50% { scale: 1.06; } }
+    @keyframes pu-wave { from { transform: skewY(-4deg) scaleX(.96); } to { transform: skewY(4deg) scaleX(1.02); } }
+    @keyframes pu-bob { to { translate: 0 -6px; } }
+    @media (prefers-reduced-motion: reduce) {
+        .scene--purpose :is(.pu__route, .pu__lane, .pu__rays, .pu__star, .pu__flag, .pu__tag) { animation: none; }
+        .scene--purpose .pu__route { stroke-dashoffset: .7; }
+    }
+
     /* --- Sustainability: turbines turn, the lane line runs, panels glint, trees sway, birds and leaves drift --- */
     .scene--sustain .su__blades { animation: su-turn var(--s) linear infinite; }
     .scene--sustain .su__rays { transform-origin: 1000px 450px; animation: su-turn 120s linear infinite; }
