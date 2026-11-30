@@ -5,7 +5,6 @@
     {{-- Supply, LiFoPu and markets: the operational network (moved here from the home page) --}}
     @include('partials.sections.network')
 
-    @include('partials.sections.cta')
 
     @include('partials.about-chapter-nav', [
         'prevUrl'   => route('about.section', 'mission'),

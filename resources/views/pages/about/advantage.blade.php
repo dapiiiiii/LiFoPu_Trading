@@ -32,15 +32,14 @@
         </div>
     </section>
 
-    @include('partials.sections.cta')
 
     @include('partials.about-chapter-nav', [
         'prevUrl'   => route('about.section', 'history'),
         'prevNum'   => 'Chapter 04',
         'prevLabel' => __('about.history.eyebrow'),
-        'nextUrl'   => route('about.section', 'structure'),
+        'nextUrl'   => route('about.section', 'future'), // TEMPORARILY: was 'structure' (Chapter 06)
         'nextNum'   => 'Chapter 06',
-        'nextLabel' => __('about.structure.eyebrow'),
+        'nextLabel' => __('about.future.eyebrow'),
     ])
 
 </x-layout>

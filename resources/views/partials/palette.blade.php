@@ -7,7 +7,8 @@
             ['label' => __('about.operations.eyebrow'), 'href' => route('about.section', 'operations'), 'keywords' => 'operations network supply markets fuel lubricants transport coffee'],
             ['label' => __('about.history.eyebrow'), 'href' => route('about.section', 'history'), 'keywords' => 'history timeline milestones 2013'],
             ['label' => __('about.advantage.eyebrow'), 'href' => route('about.section', 'advantage'), 'keywords' => 'competitive advantage strengths'],
-            ['label' => __('about.structure.eyebrow'), 'href' => route('about.section', 'structure'), 'keywords' => 'organizational structure management chart org'],
+            // TEMPORARILY HIDDEN: Organizational structure.
+            // ['label' => __('about.structure.eyebrow'), 'href' => route('about.section', 'structure'), 'keywords' => 'organizational structure management chart org'],
             ['label' => __('about.future.eyebrow'), 'href' => route('about.section', 'future'), 'keywords' => 'future plans ev charging modern service stations'],
             ['label' => __('common.nav.services'), 'href' => route('services'), 'keywords' => 'products'],
             ['label' => __('common.nav.sustainability'), 'href' => route('sustainability'), 'keywords' => 'safety compliance environment ev'],

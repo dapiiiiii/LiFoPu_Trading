@@ -6,7 +6,7 @@ return [
     'meta_description' => 'Contact LiFoPu Trading in Addis Ababa: phone, email and the addresses of our main and operations office.',
 
     'eyebrow' => 'Contact Us',
-    'title' => 'We’re easy to reach.',
+    'title' => 'Get in Touch',
     'lede' => 'Call or email our team, or visit one of our office in Addis Ababa.',
 
     'intro' => [

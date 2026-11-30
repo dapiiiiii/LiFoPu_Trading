@@ -4,6 +4,11 @@
     'page' => 'page',
     'palette' => 'trading',
     'image' => null,
+    // The "Let's move business forward" card at the top of the footer: off on the contact pages,
+    // and service pages point its main button at their own inquiry.
+    'cta' => true,
+    'ctaHref' => null,
+    'ctaLabel' => null,
 ])
 @php
     $company = config('lifopu.company');
@@ -98,7 +103,7 @@
         {{ $slot }}
     </main>
 
-    @include('partials.footer')
+    @include('partials.footer', ['cta' => $cta, 'ctaHref' => $ctaHref, 'ctaLabel' => $ctaLabel])
     @include('partials.palette')
     {{-- Experience settings panel (disabled for now) --}}
     {{-- @include('partials.settings') --}}

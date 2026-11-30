@@ -4,9 +4,9 @@
     $nextItem = trans("services.items.$next");
     $interestHref = route('team', ['interest' => $item['inquiry']]);
 @endphp
-<x-layout :title="$item['title'].' | '.config('lifopu.company.name')" :description="$item['meta_description']" page="service" :palette="$item['palette']">
+<x-layout :title="$item['title'].' | '.config('lifopu.company.name')" :description="$item['meta_description']" page="service" :palette="$item['palette']" :cta-href="$interestHref" :cta-label="$labels['inquire']">
 
-    <x-page-hero :eyebrow="__('common.nav.services')" :km="$item['km']" :title="$item['title']" :statement="$item['hero_title']" :lede="$item['lede']" :scene="$item['scene']" :caption="$slug === 'fuel-transportation' ? null : $item['moment']" class="page-hero--service page-hero--{{ $item['scene'] }}" data-moment="{{ $item['scene'] }}">
+    <x-page-hero :eyebrow="__('common.nav.services')" :km="$item['km']" :title="$item['title']" :statement="$item['hero_title']" :lede="$item['lede'] ?? null" :scene="$item['scene']" :caption="$slug === 'fuel-transportation' ? null : $item['moment']" class="page-hero--service page-hero--{{ $item['scene'] }}" data-moment="{{ $item['scene'] }}">
         <div class="page-hero__actions">
             <a href="{{ $interestHref }}" class="btn btn--primary btn--lg">{{ $labels['inquire'] }} <span aria-hidden="true">→</span></a>
         </div>
@@ -89,6 +89,7 @@
     </section>
 
     {{-- Photo slots (fuel transportation). Items without a 'src' show a marked demo frame until a real photo is added. --}}
+    {{-- TEMPORARILY HIDDEN (start): "The fleet at work" photo slots, until real fleet photos are ready.
     @isset($item['photos'])
         <section class="section svc-photos" data-sky="morning" data-spine-label="{{ $item['photos']['eyebrow'] }}" aria-labelledby="photos-title">
             <div class="container">
@@ -114,6 +115,7 @@
             </div>
         </section>
     @endisset
+    TEMPORARILY HIDDEN (end): "The fleet at work" photo slots. Delete this line and the opening line above to show them again. --}}
 
     @isset($item['next'])
         <section class="section svc-next" data-sky="night" data-spine-label="{{ $labels['planned'] }}" aria-labelledby="svc-next-title">
@@ -126,7 +128,6 @@
         </section>
     @endisset
 
-    @include('partials.sections.cta', ['href' => $interestHref, 'label' => $labels['inquire']])
 
     <nav class="next-stop" data-palette="{{ $nextItem['palette'] }}" aria-label="{{ $labels['next'] }}">
         <div class="container next-stop__inner">

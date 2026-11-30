@@ -25,12 +25,19 @@ return [
             'join' => 'to',
             'to' => 'Integrated Energy Solutions',
         ],
-        // Short stops from company.timeline (Company Profile 2026).
+        // The route line on the home page. Each stop can list several lines under its marker.
+        'journey' => [
+            ['marker' => '2013', 'lines' => ['Transport']],
+            ['marker' => 'Then', 'lines' => ['Machinery rental']],
+            ['marker' => '2023 to date', 'lines' => ['Petroleum Products & Distribution', 'Bulk Transportation', 'Coffee Export']],
+            ['marker' => 'Future plans', 'lines' => ['Integrated energy']],
+        ],
+        // Short stops for the History prints, from company.timeline (Company Profile 2026); 'id' matches the timeline entry they link to.
         'route' => [
-            ['marker' => '2013', 'label' => 'Transport'],
-            ['marker' => 'Then', 'label' => 'Machinery rental'],
-            ['marker' => '2023', 'label' => 'Petroleum retail'],
-            ['marker' => 'Now', 'label' => 'Integrated energy'],
+            ['id' => 'founded', 'marker' => '2013', 'label' => 'Transport'],
+            ['id' => 'machinery', 'marker' => 'Then', 'label' => 'Machinery rental'],
+            ['id' => 'petroleum', 'marker' => '2023', 'label' => 'Petroleum retail'],
+            ['id' => 'today', 'marker' => 'Now', 'label' => 'Integrated energy'],
         ],
         'body' => 'LiFoPu started on the road and has grown into a diverse operation spanning fuel stations, Emarat & Caltex Lubricants, Petroleum Transport, and Ethiopian Coffee through its sister company, Lela Trading.',
         'ghost' => 'Live For Purpose',
@@ -79,24 +86,18 @@ return [
     'partners' => [
         'eyebrow' => 'Partners',
         'title' => 'Trusted by the names that keep the region moving.',
-        'lede' => 'LiFoPu has worked alongside national and international energy, aviation and logistics companies.',
+        'lede' => 'LiFoPu partners with national and international companies.',
         'list_label' => 'Companies LiFoPu has worked with',
         'items' => [
-            ['name' => 'Caltex', 'logo' => 'caltex.png'],
-            ['name' => 'Emarat', 'logo' => 'emarat.png'],
-            ['name' => 'Saudi Aramco', 'logo' => 'saudi-aramco.png'],
             ['name' => 'National Oil Ethiopia', 'logo' => 'national-oil-ethiopia.png'],
-            ['name' => 'Total', 'logo' => 'total.png'],
-            ['name' => 'Shell', 'logo' => 'shell.png'],
-            ['name' => 'Ethiopian Airlines', 'logo' => 'ethiopian-airlines.png'],
-            ['name' => 'FedEx', 'logo' => 'fedex.png'],
+            ['name' => 'Emarat', 'logo' => 'emarat.png'],
         ],
     ],
 
     'values' => [
         'eyebrow' => 'Core values',
         'title' => 'What we hold to, every kilometre.',
-        'hint' => 'Hover or tap a value to turn it to the top of the ring.',
+        'hint' => ''
     ],
 
     'people' => [
@@ -124,6 +125,7 @@ return [
     ],
 
     'cta' => [
+        'eyebrow' => 'Next stop: your business',
         'title' => 'Let’s move business forward.',
         'lede' => 'Fuel supply, lubricants, bulk transport or coffee trading: tell us what you need and the right team will reply.',
     ],

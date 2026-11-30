@@ -4,7 +4,6 @@
 
     @include('partials.sections.timeline', ['hideHeading' => true])
 
-    @include('partials.sections.cta')
 
     @include('partials.about-chapter-nav', [
         'prevUrl'   => route('about.section', 'operations'),

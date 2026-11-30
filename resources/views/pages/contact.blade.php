@@ -1,5 +1,5 @@
 @php $contact = config('lifopu.contact'); @endphp
-<x-layout :title="__('contact.meta_title')" :description="__('contact.meta_description')" page="contact">
+<x-layout :title="__('contact.meta_title')" :description="__('contact.meta_description')" page="contact" :cta="false">
 
     <x-page-hero :eyebrow="__('contact.eyebrow')" :title="__('contact.title')" :lede="__('contact.lede')"
         scene="road-end" class="page-hero--compact" />

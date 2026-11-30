@@ -1,10 +1,12 @@
-{{-- History: four illustrated prints, one per milestone (home.glance.route), fanned like a hand of photos. Decorative. --}}
+{{-- History: three illustrated prints, one per milestone (home.glance.route), fanned like a hand of photos.
+     Each print links to its timeline entry below. The scene is decorative (aria-hidden), so the links stay out of the tab order. --}}
 @php $stops = trans('home.glance.route'); @endphp
 <div class="scene scene--milestones" aria-hidden="true">
     <div class="milestones__deck">
 
         {{-- 2013: transport at dawn --}}
-        <figure class="mcard" style="--i: 0; --r: -9deg; --y: 5%">
+        <a class="mcard" href="#milestone-{{ $stops[0]['id'] }}" tabindex="-1" style="--i: 0; --r: -6deg; --y: 4%">
+            <figure class="mcard__fig">
             <div class="mcard__pic">
                 <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" focusable="false">
                     <defs><linearGradient id="ms-sky-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2350" /><stop offset=".62" stop-color="#d9733a" /><stop offset="1" stop-color="#f7b366" /></linearGradient></defs>
@@ -22,10 +24,12 @@
                 </svg>
             </div>
             <figcaption><b>{{ $stops[0]['marker'] }}</b><span>{{ $stops[0]['label'] }}</span></figcaption>
-        </figure>
+            </figure>
+        </a>
 
         {{-- Then: construction machinery rental, golden hour --}}
-        <figure class="mcard" style="--i: 1; --r: -3deg; --y: -3%">
+        <a class="mcard" href="#milestone-{{ $stops[1]['id'] }}" tabindex="-1" style="--i: 1; --r: 1deg; --y: -3%">
+            <figure class="mcard__fig">
             <div class="mcard__pic">
                 <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" focusable="false">
                     <defs><linearGradient id="ms-sky-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e7bf" /><stop offset="1" stop-color="#e4b45c" /></linearGradient></defs>
@@ -45,10 +49,12 @@
                 </svg>
             </div>
             <figcaption><b>{{ $stops[1]['marker'] }}</b><span>{{ $stops[1]['label'] }}</span></figcaption>
-        </figure>
+            </figure>
+        </a>
 
         {{-- 2023: petroleum retail, a forecourt at dusk --}}
-        <figure class="mcard" style="--i: 2; --r: 4deg; --y: -4%">
+        <a class="mcard" href="#milestone-{{ $stops[2]['id'] }}" tabindex="-1" style="--i: 2; --r: 6deg; --y: 4%">
+            <figure class="mcard__fig">
             <div class="mcard__pic">
                 <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" focusable="false">
                     <defs><linearGradient id="ms-sky-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a12" /><stop offset=".7" stop-color="#b03a00" /><stop offset="1" stop-color="#f39a4a" /></linearGradient></defs>
@@ -64,26 +70,8 @@
                 </svg>
             </div>
             <figcaption><b>{{ $stops[2]['marker'] }}</b><span>{{ $stops[2]['label'] }}</span></figcaption>
-        </figure>
-
-        {{-- Now: integrated energy, four lanes meeting under a new sun --}}
-        <figure class="mcard mcard--now" style="--i: 3; --r: 10deg; --y: 6%">
-            <div class="mcard__pic">
-                <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" focusable="false">
-                    <defs><linearGradient id="ms-sky-4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000042" /><stop offset=".6" stop-color="#3b2f9a" /><stop offset="1" stop-color="#ffb36b" /></linearGradient></defs>
-                    <rect width="200" height="150" fill="url(#ms-sky-4)" />
-                    <circle cx="100" cy="96" r="30" fill="#ffb36b" opacity=".35" />
-                    <circle cx="100" cy="96" r="19" fill="#ffd9a8" />
-                    <rect y="96" width="200" height="54" fill="#0d0c0b" />
-                    <g stroke-width="2.5" fill="none">
-                        <path d="M100 98L20 150" stroke="#d84500" /><path d="M100 98L74 150" stroke="#c69822" />
-                        <path d="M100 98L126 150" stroke="#ff5c00" /><path d="M100 98L180 150" stroke="#e2b54a" />
-                    </g>
-                    <use href="#lf-mark" x="84" y="30" width="32" height="28" fill="#ff7a3d" />
-                </svg>
-            </div>
-            <figcaption><b>{{ $stops[3]['marker'] }}</b><span>{{ $stops[3]['label'] }}</span></figcaption>
-        </figure>
+            </figure>
+        </a>
 
     </div>
 </div>

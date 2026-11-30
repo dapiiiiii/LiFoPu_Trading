@@ -28,12 +28,11 @@
     {{-- What runs today vs. what is planned (moved here from the home page) --}}
     @include('partials.sections.future')
 
-    @include('partials.sections.cta')
 
     @include('partials.about-chapter-nav', [
-        'prevUrl'   => route('about.section', 'structure'),
-        'prevNum'   => 'Chapter 06',
-        'prevLabel' => __('about.structure.eyebrow'),
+        'prevUrl'   => route('about.section', 'advantage'), // TEMPORARILY: was 'structure' (Chapter 06)
+        'prevNum'   => 'Chapter 05',
+        'prevLabel' => __('about.advantage.eyebrow'),
         'nextUrl'   => route('about'),
         'nextNum'   => 'Chapter 01',
         'nextLabel' => __('about.overview.eyebrow'),

@@ -10,7 +10,28 @@
         </header>
     </div>
 
-    {{-- The track holds the list twice so the loop seams invisibly; the copy is hidden from assistive tech. --}}
+    @if (count($partners) <= 3)
+        {{-- A few partners: large cards, joined through the LiFoPu mark to show the partnership. --}}
+        <div class="container">
+            <ul class="partners__cards" aria-label="{{ __('home.partners.list_label') }}">
+                @foreach ($partners as $partner)
+                    <li class="partners__card" data-reveal>
+                        <x-pattern class="partners__pattern" scale="0.03" />
+                        <span class="partners__logo"><img src="{{ asset('images/partners/'.$partner['logo']) }}" alt="{{ $partner['name'] }}" loading="lazy" decoding="async"></span>
+                        <span class="partners__name">{{ $partner['name'] }}</span>
+                    </li>
+                    @unless ($loop->last)
+                        <li class="partners__link" aria-hidden="true">
+                            <span class="partners__line"></span>
+                            <span class="partners__hub"><svg viewBox="0 0 661.1 572.4" focusable="false"><use href="#lf-mark" /></svg></span>
+                            <span class="partners__line"></span>
+                        </li>
+                    @endunless
+                @endforeach
+            </ul>
+        </div>
+    @else
+    {{-- Many partners: an endless belt. The track holds the list twice so the loop seams invisibly; the copy is hidden from assistive tech. --}}
     <div class="partners__marquee">
         <div class="partners__track">
             @foreach ([false, true] as $copy)
@@ -24,4 +45,5 @@
             @endforeach
         </div>
     </div>
+    @endif
 </section>

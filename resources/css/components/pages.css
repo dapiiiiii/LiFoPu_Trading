@@ -951,33 +951,142 @@
         }
     }
 
-    /* Sustainability commitments: a label on the left, the company statement on the right, an orange road line between rows. */
+    /* Sustainability commitments: an animated illustration beside the company statement, sides alternating. */
+    .commitments .container { display: grid; gap: clamp(4.5rem, 9vw, 8rem); }
     .commitment {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-        gap: 1.25rem clamp(2rem, 6vw, 6rem);
-        padding-block: clamp(2.5rem, 5vw, 4rem);
-        border-top: 2px solid rgb(255 122 61 / .5);
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 5.5rem);
+    }
+    .commitment:nth-child(even) .cvis { order: 2; }
+    .commitment__num {
+        display: block;
+        margin-bottom: 1.25rem;
+        font: 300 clamp(4.5rem, 3rem + 5vw, 8rem)/.8 var(--font-display);
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgb(255 122 61 / .7);
+    }
+    .commitment__title { margin: .25rem 0 1.25rem; max-width: 20ch; }
+    .commitment__text { margin: 0; max-width: 40rem; font-size: clamp(1.05rem, 1rem + .3vw, 1.2rem); line-height: 1.75; color: var(--fg); }
+    /* Key phrases get a marker stroke that sweeps in when the row arrives. */
+    .commitment__text mark {
+        padding: 0 .1em;
+        color: inherit;
+        background: linear-gradient(transparent 58%, rgb(255 122 61 / .34) 0) no-repeat 0 0 / 100% 100%;
+        transition: background-size 1.2s var(--ease-out) .5s;
+    }
+    .motion-ready .commitment:not(.is-in) .commitment__text mark { background-size: 0% 100%; }
+
+    /* The illustration card: dark in both themes, a faint grid and a warm glow. */
+    .cvis {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        isolation: isolate;
+        border-radius: clamp(1.25rem, 2.4vw, 2rem);
+        background:
+            radial-gradient(70% 60% at 50% 105%, rgb(216 69 0 / .38), transparent 70%),
+            repeating-linear-gradient(0deg, rgb(246 241 234 / .04) 0 1px, transparent 1px 32px),
+            repeating-linear-gradient(90deg, rgb(246 241 234 / .04) 0 1px, transparent 1px 32px),
+            linear-gradient(160deg, #1f1a16, #0d0c0b);
+        box-shadow: inset 0 0 0 1px rgb(246 241 234 / .08), 0 40px 80px -40px rgb(40 20 5 / .6);
+        color: var(--paper);
+    }
+    .cvis--ripple { background:
+            radial-gradient(45% 45% at 50% 50%, rgb(216 69 0 / .3), transparent 70%),
+            repeating-linear-gradient(0deg, rgb(246 241 234 / .04) 0 1px, transparent 1px 32px),
+            repeating-linear-gradient(90deg, rgb(246 241 234 / .04) 0 1px, transparent 1px 32px),
+            linear-gradient(160deg, #1f1a16, #0d0c0b); }
+    .cvis__caption {
+        position: absolute;
+        top: 1.25rem; left: 1.5rem;
+        z-index: 2;
+        display: flex; align-items: center; gap: .7rem;
+        margin: 0;
+        font: 500 .74rem/1 var(--font-display);
+        letter-spacing: .28em;
+        text-transform: uppercase;
+        color: var(--gold-tint);
+    }
+    .cvis__caption::before { content: ''; width: 1.5rem; height: 2px; background: var(--gold-tint); }
+    .cvis__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+    /* Flow: a pipeline that draws in, with fuel dashes running through it. */
+    .cvis__track { fill: none; stroke: rgb(246 241 234 / .09); stroke-width: 12; stroke-linecap: round; }
+    .cvis__line {
+        fill: none; stroke: var(--ignite); stroke-width: 2.5; stroke-linecap: round;
+        stroke-dasharray: 1; stroke-dashoffset: 0;
+        transition: stroke-dashoffset 2.2s var(--ease-road) .3s;
+    }
+    .motion-ready .commitment:not(.is-in) .cvis__line { stroke-dashoffset: 1; }
+    .cvis__flow { fill: none; stroke: #ffd9a8; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 19; animation: cvis-flow 1.1s linear infinite; }
+    @keyframes cvis-flow { to { stroke-dashoffset: -20; } }
+
+    /* Ripple: LiFoPu at the centre, rings travelling outward along dotted spokes. */
+    .cvis__spoke { stroke: rgb(226 181 74 / .6); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: .015 .035; animation: cvis-spoke 1.6s linear infinite; }
+    @keyframes cvis-spoke { to { stroke-dashoffset: -.05; } }
+    .cvis__hub {
+        position: absolute;
+        left: 50%; top: 50%;
+        width: 21%; aspect-ratio: 1;
+        translate: -50% -50%;
+        display: grid; place-items: center;
+        border-radius: 50%;
+        background: radial-gradient(circle, #2a2622, #171513);
+        box-shadow: 0 0 0 2px var(--ignite), 0 0 46px rgb(216 69 0 / .45);
+    }
+    .cvis__hub svg { position: relative; width: 52%; fill: var(--ignite-tint-2); translate: 0 -4%; }
+    .cvis__ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgb(255 122 61 / .6); animation: cvis-ring 3.6s var(--ease-out) infinite; }
+    .cvis__ring:nth-child(2) { animation-delay: 1.2s; }
+    .cvis__ring:nth-child(3) { animation-delay: 2.4s; }
+    @keyframes cvis-ring { from { scale: 1; opacity: .85; } to { scale: 3.3; opacity: 0; } }
+
+    /* Nodes: an icon disc with its label; they pop in one by one. */
+    .cnode {
+        position: absolute;
+        z-index: 1;
+        translate: -50% -50%;
+        display: grid;
+        justify-items: center;
+        transition: opacity .7s var(--ease-out), scale .7s var(--ease-out);
+        transition-delay: calc(var(--n) * 180ms + 700ms);
+    }
+    .motion-ready .commitment:not(.is-in) .cnode { opacity: 0; scale: .6; }
+    .cnode__icon {
+        display: grid; place-items: center;
+        width: clamp(2.7rem, 4.6vw, 3.75rem); aspect-ratio: 1;
+        border-radius: 50%;
+        background: #171513;
+        box-shadow: 0 0 0 2px var(--ignite), 0 12px 26px -10px rgb(0 0 0 / .7);
+        color: var(--paper);
+    }
+    .cnode__icon svg { width: 58%; }
+    .cvis--flow .cnode:last-child .cnode__icon { background: var(--ignite); }
+    .cnode__label {
+        position: absolute;
+        top: calc(100% + .55rem);
+        width: max-content; max-width: 8.5rem;
+        font: 500 .72rem/1.25 var(--font-display);
+        letter-spacing: .18em;
+        text-align: center;
+        text-transform: uppercase;
+        color: rgb(246 241 234 / .88);
     }
 
-    .commitment:last-child {
-        border-bottom: 2px dashed rgb(226 181 74 / .45);
-    }
-
-    .commitment .h3 {
-        margin-top: 1rem;
-        max-width: 18ch;
-    }
-
-    .commitment .lead {
-        max-width: 46rem;
-        color: var(--fg);
-    }
+    [data-theme='light'] .commitment__num { -webkit-text-stroke-color: rgb(216 69 0 / .55); }
+    [data-theme='light'] .commitment__text mark { background-image: linear-gradient(transparent 58%, rgb(216 69 0 / .2) 0); }
 
     @media (max-width: 860px) {
-        .commitment {
-            grid-template-columns: 1fr;
-        }
+        .commitment { grid-template-columns: 1fr; }
+        .commitment:nth-child(even) .cvis { order: 0; }
+    }
+    @media (max-width: 520px) {
+        .cnode__label { max-width: 6rem; font-size: .62rem; letter-spacing: .12em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .cvis__flow, .cvis__spoke, .cvis__ring { animation: none; }
+        .cvis__ring { opacity: 0; }
     }
 
     /* --- Contact & inquiry builder --- */

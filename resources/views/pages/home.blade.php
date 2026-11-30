@@ -49,10 +49,12 @@
             </h1>
 
             <ol class="journey-route" data-reveal>
-                @foreach (__('home.glance.route') as $stop)
+                @foreach (__('home.glance.journey') as $stop)
                     <li class="journey-route__stop" style="--i: {{ $loop->index }}">
                         <span class="journey-route__marker">{{ $stop['marker'] }}</span>
-                        <span class="journey-route__label">{{ $stop['label'] }}</span>
+                        @foreach ($stop['lines'] as $line)
+                            <span class="journey-route__label">{{ $line }}</span>
+                        @endforeach
                     </li>
                 @endforeach
             </ol>
@@ -114,6 +116,5 @@
     @include('partials.sections.values')
 
     {{-- Final CTA --}}
-    @include('partials.sections.cta')
 
 </x-layout>

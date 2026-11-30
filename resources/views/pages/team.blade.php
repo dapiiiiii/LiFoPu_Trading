@@ -5,7 +5,7 @@
     $result = session('inquiry');
     $icons = ['fuel' => 'station', 'lubricants' => 'oil', 'transport' => 'tanker', 'coffee' => 'coffee'];
 @endphp
-<x-layout :title="__('contact.team.meta_title')" :description="__('contact.team.meta_description')" page="team">
+<x-layout :title="__('contact.team.meta_title')" :description="__('contact.team.meta_description')" page="team" :cta="false">
 
     <x-page-hero :eyebrow="__('contact.team.eyebrow')" :title="__('contact.team.title')" :lede="__('contact.team.lede')" scene="road-end" class="page-hero--compact" />
 

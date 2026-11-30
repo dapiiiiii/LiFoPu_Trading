@@ -34,6 +34,93 @@
     [data-quality='essential'] .partners__list { flex-wrap: wrap; justify-content: center; }
     [data-quality='essential'] .partners__list[aria-hidden] { display: none; }
 
+    /* A few partners: large cards side by side, joined through the LiFoPu mark. */
+    .partners__cards {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+        padding: 0;
+        list-style: none;
+    }
+    .partners__card {
+        position: relative;
+        flex: 1 1 0;
+        max-width: 32rem;
+        min-height: clamp(15rem, 22vw, 19rem);
+        display: grid;
+        grid-template-rows: 1fr auto;
+        place-items: center;
+        padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.75rem) 1.5rem;
+        overflow: hidden;
+        isolation: isolate;
+        border-radius: clamp(1.25rem, 2vw, 1.75rem);
+        background:
+            radial-gradient(80% 70% at 50% 40%, #ffffff 0%, #fffaf4 60%, #f7eee3 100%);
+        box-shadow: inset 0 0 0 1px rgb(176 138 62 / .22), 0 40px 80px -44px rgb(80 45 10 / .45);
+        transition: transform var(--dur-move) var(--ease-out), box-shadow var(--dur-move) var(--ease-out);
+    }
+    /* Brand pattern, barely there, and a gold-orange edge along the top. */
+    .partners__pattern { z-index: -1; color: var(--ignite); opacity: .05; }
+    .partners__card::before {
+        content: '';
+        position: absolute;
+        left: 0; right: 0; top: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--ignite), var(--gold));
+    }
+    .partners__card:hover {
+        transform: translateY(-6px);
+        box-shadow: inset 0 0 0 1px rgb(216 69 0 / .35), 0 50px 90px -44px rgb(164 51 0 / .45);
+    }
+    .partners__logo { display: grid; place-items: center; width: 100%; }
+    .partners__logo img {
+        width: auto; height: auto;
+        max-width: min(100%, 21rem);
+        max-height: clamp(7rem, 11vw, 10rem);
+        transition: transform var(--dur-move) var(--ease-out);
+    }
+    /* Wide, short logos (National Oil Ethiopia) fill the width; tall ones (Emarat) the height. */
+    .partners__card:first-child .partners__logo img { width: min(100%, 21rem); }
+    .partners__card:hover .partners__logo img { transform: scale(1.04); }
+    .partners__name {
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        width: 100%;
+        border-top: 1px dashed rgb(176 138 62 / .4);
+        font: 500 .78rem/1 var(--font-display);
+        letter-spacing: .26em;
+        text-align: center;
+        text-transform: uppercase;
+        color: #6b635b;
+    }
+
+    /* The link between partners: two lane lines meeting at a glowing LiFoPu mark. */
+    .partners__link { flex: 0 0 auto; display: flex; align-items: center; width: clamp(6rem, 12vw, 10rem); }
+    .partners__line { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--ignite) 0 10px, transparent 10px 18px); background-size: 18px 100%; animation: partners-lane 1.2s linear infinite; }
+    .partners__line:last-child { animation-direction: reverse; }
+    .partners__hub {
+        flex: none;
+        display: grid; place-items: center;
+        width: clamp(3.25rem, 5vw, 4.25rem); aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle, #2a2622, #0d0c0b);
+        box-shadow: 0 0 0 2px var(--ignite), 0 0 0 8px rgb(216 69 0 / .12), 0 14px 30px -10px rgb(164 51 0 / .6);
+    }
+    .partners__hub svg { width: 54%; fill: var(--ignite-tint-2); translate: 0 -4%; }
+    @keyframes partners-lane { to { background-position: 18px 0; } }
+
+    @media (max-width: 760px) {
+        .partners__cards { flex-direction: column; align-items: stretch; }
+        .partners__card { max-width: none; }
+        .partners__link { flex-direction: column; width: auto; height: 5.5rem; }
+        .partners__line { width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--ignite) 0 10px, transparent 10px 18px); background-size: 100% 18px; animation-name: partners-lane-v; }
+        @keyframes partners-lane-v { to { background-position: 0 18px; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .partners__line { animation: none; }
+    }
+
     /* --- Company at a glance --- */
     .glance { overflow: hidden; }
     .glance__ghost { left: 0; right: 0; bottom: .2em; font-size: clamp(3rem, .5rem + 7.6vw, 8.75rem); letter-spacing: .22em; text-align: center; }
@@ -236,7 +323,10 @@
     }
     @keyframes jt-ping { from { scale: 1; opacity: .9; } to { scale: 3; opacity: 0; } }
     .journey-route__marker { font: 500 clamp(1.5rem, 1.2rem + 1vw, 2.1rem)/1 var(--font-display); color: var(--accent-text); font-variant-numeric: tabular-nums; }
-    .journey-route__label { font: 500 .8rem/1.3 var(--font-display); letter-spacing: .2em; text-transform: uppercase; color: var(--fg-muted); }
+    .journey-route__label { max-width: 13rem; font: 500 .8rem/1.3 var(--font-display); letter-spacing: .2em; text-align: center; text-transform: uppercase; color: var(--fg-muted); }
+    /* A stop with several sectors lists them one per line, a little tighter. */
+    .journey-route__marker + .journey-route__label + .journey-route__label,
+    .journey-route__label + .journey-route__label { letter-spacing: .14em; }
 
     /* Before the route scrolls into view: line and stops wait, the lane line is undrawn. */
     .motion-ready .journey-route:not(.is-in)::after { transform: scaleX(0); }
@@ -384,6 +474,11 @@
     .milestone__title { margin: 0 0 .6rem; font: 400 clamp(1.6rem, 1.1rem + 1.4vw, 2.4rem)/1.05 var(--font-display); }
     .milestone__text { margin: 0; color: #3a2e1c; }
     .milestone--planned .milestone__node { border-style: dashed; background: transparent; }
+    /* Arriving from a History print (#milestone-...): the node pings and the year lights up once. */
+    .milestone:target .milestone__node { animation: milestone-ping 1.4s var(--ease-out) .5s 2; }
+    .milestone:target .milestone__marker { animation: milestone-glow 2.4s var(--ease-out) .4s; }
+    @keyframes milestone-ping { 50% { box-shadow: 0 0 0 .9rem rgb(216 69 0 / 0), 0 0 0 0 rgb(216 69 0 / .5); transform: translate(-50%, -50%) rotate(45deg) scale(1.5); } }
+    @keyframes milestone-glow { 30% { -webkit-text-stroke-color: var(--ignite); color: rgb(216 69 0 / .12); } }
     .milestone--planned .milestone__marker { -webkit-text-stroke-color: rgb(20 17 15 / .3); }
     .timeline__note { margin: 3rem 0 0; font-size: .9rem; color: #3a2e1c; text-align: center; }
     @media (max-width: 760px) {
@@ -747,30 +842,69 @@
         .future__horizon span { bottom: calc(var(--section-y) * .45); }
     }
 
-    /* --- Final CTA --- */
-    .cta {
+    /* --- Footer call to action: the "next stop" card the footer road runs out of --- */
+    .footer__cta { padding-top: clamp(3rem, 6vw, 5rem); }
+    .fcta {
         position: relative;
-        padding-block: clamp(7rem, 12vw, 12rem);
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) auto;
+        align-items: end;
+        gap: clamp(2rem, 4vw, 4rem);
+        padding: clamp(2.25rem, 5vw, 4.5rem);
         overflow: hidden;
         isolation: isolate;
-        background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+        border-radius: clamp(1.25rem, 2.4vw, 2rem);
+        background: linear-gradient(120deg, #a43300 0%, var(--ignite) 55%, #e2621a 100%);
         color: var(--paper);
-        text-align: center;
+        box-shadow: 0 40px 80px -40px rgb(164 51 0 / .65);
     }
-    .cta__pattern { color: #ffffff; opacity: .1; }
-    .cta__sun {
+    .fcta__pattern { color: #ffffff; opacity: .1; }
+    .fcta__sun {
         position: absolute;
-        left: 50%; bottom: -60%;
+        right: -10%; bottom: -70%;
         z-index: -1;
-        width: 120vmax; height: 120vmax;
+        width: 70%; aspect-ratio: 1;
         border-radius: 50%;
-        background: radial-gradient(circle, rgb(255 216 160 / .55), rgb(255 140 60 / .15) 40%, transparent 65%);
-        transform: translateX(-50%) translateY(calc((1 - var(--p, .5)) * 12%));
+        background: radial-gradient(circle, rgb(255 216 160 / .6), rgb(255 140 60 / .18) 45%, transparent 70%);
+        animation: fcta-breathe 8s ease-in-out infinite alternate;
     }
-    .cta__inner { display: grid; justify-items: center; gap: 1.75rem; }
-    .cta__title { margin: 0; max-width: 14ch; font: 600 clamp(3rem, 1.2rem + 7vw, 8rem)/.9 var(--font-display); text-transform: uppercase; }
-    .cta__lede { margin: 0; max-width: 34rem; font-size: 1.3rem; line-height: 1.5; }
-    .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: .5rem; }
+    /* The mark waits at the edge and lifts off when the card is hovered: moving forward. */
+    .fcta__mark {
+        position: absolute;
+        right: 3%; top: -14%;
+        z-index: -1;
+        width: clamp(10rem, 24vw, 20rem);
+        color: #ffffff;
+        opacity: .14;
+        rotate: 12deg;
+        transition: transform 1.1s var(--ease-out), opacity .6s;
+    }
+    .fcta:hover .fcta__mark, .fcta:focus-within .fcta__mark { transform: translate(6%, -8%); opacity: .22; }
+    .fcta__eyebrow {
+        display: inline-flex; align-items: center; gap: .8rem;
+        margin: 0 0 1.1rem;
+        font: 500 .85rem/1 var(--font-display);
+        letter-spacing: .3em;
+        text-transform: uppercase;
+        color: rgb(255 240 220 / .9);
+    }
+    .fcta__eyebrow::before { content: ''; width: 2.25rem; height: 2px; background: repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 13px); }
+    .fcta__title { margin: 0; max-width: 13ch; font: 600 clamp(2.6rem, 1.2rem + 4.4vw, 5.5rem)/.92 var(--font-display); text-transform: uppercase; }
+    .fcta__lede { margin: 1.25rem 0 0; max-width: 34rem; font-size: 1.15rem; line-height: 1.55; color: rgb(255 246 236 / .92); }
+    .fcta__actions { display: flex; flex-direction: column; align-items: stretch; gap: .8rem; }
+    @keyframes fcta-breathe { from { opacity: .75; scale: .95; } to { opacity: 1; scale: 1.05; } }
+    @media (max-width: 860px) {
+        .fcta { grid-template-columns: 1fr; align-items: start; }
+        .fcta__actions { flex-direction: row; flex-wrap: wrap; }
+    }
+    @media (max-width: 520px) {
+        .fcta__actions { flex-direction: column; }
+        .fcta__mark { width: 9rem; top: -6%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .fcta__sun { animation: none; }
+        .fcta__mark { transition: none; }
+    }
 
     /* --- Footer --- */
     .footer { position: relative; background: var(--ink); color: var(--paper); --fg: var(--paper); --fg-muted: rgb(246 241 234 / .7); --rule: rgb(246 241 234 / .14); }

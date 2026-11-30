@@ -246,8 +246,6 @@
         background: linear-gradient(180deg, #ffffff, #f4efe8);
         box-shadow: 0 1px 0 rgb(20 17 15 / .05), 0 36px 60px -34px rgb(90 60 20 / .45), inset 0 1px 0 #fff;
     }
-    [data-theme='light'] .commitment { border-top-color: rgb(216 69 0 / .45); }
-    [data-theme='light'] .commitment:last-child { border-bottom-color: rgb(176 138 62 / .5); }
     [data-theme='light'] .pillar__glyph { background: linear-gradient(145deg, #fff4ea, #fbe3d2); box-shadow: inset 0 0 0 1px rgb(216 69 0 / .14); }
     /* Product pictures hang like the hero frames: a gold line just outside each one. */
     [data-theme='light'] :is(.svc-gallery__photo img, .svc-gallery__shelf) { outline: 1px solid rgb(176 138 62 / .4); outline-offset: .45rem; }

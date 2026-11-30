@@ -26,7 +26,6 @@
         </div>
     </section>
 
-    @include('partials.sections.cta')
 
     @include('partials.about-chapter-nav', [
         'prevUrl'   => null,

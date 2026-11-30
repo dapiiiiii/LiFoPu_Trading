@@ -8,8 +8,7 @@ return [
     'meta_description' => 'How LiFoPu approaches safety, compliance, environmental responsibility, reliability and local employment.',
 
     'eyebrow' => 'Sustainability & Safety',
-    'title' => 'Responsibility is part of the load.',
-    'lede' => 'Fuel is energy that demands respect. LiFoPu maintains strict safety and environmental standards while continuously investing in service quality and infrastructure improvement.',
+    'title' => 'Building a more sustainable future through responsible business practices.',
 
     'pillars' => [
         [
@@ -34,21 +33,40 @@ return [
             'id' => 'local',
             'value' => 'Local Impact and Job Creation',
             'text' => 'contributing to economic growth by creating employment opportunities and supporting local communities.',
-            'detail' => 'LiFoPu employs a workforce of more than 100 permanent employees.',
+            'detail' => 'LiFoPu employs a strong and dedicated workforce',
         ],
     ],
 
-    // Wording supplied by the company (November 2026).
+    // 'text' is the wording supplied by the company (November 2026), unchanged. 'highlights' are exact phrases
+    // from it that get a marker; 'nodes' label the illustration (icons: resources/views/partials/commitment-icon).
     'commitments' => [
         [
             'eyebrow' => 'Our operations',
-            'title' => null,
+            'title' => 'Responsible and efficient at every stage.',
             'text' => 'LiFoPu is committed to responsible and efficient operations across every stage of its fuel supply activities. We uphold safety measures, promote environmental awareness, and maintain quality standards throughout our operations. By strengthening our infrastructure, improving operational efficiency, and developing our service capabilities, we continue working toward a safer, more reliable, and customer-oriented energy supply system.',
+            'highlights' => ['safety measures', 'environmental awareness', 'quality standards', 'a safer, more reliable, and customer-oriented energy supply system'],
+            'visual' => 'flow',
+            'caption' => 'Every stage of fuel supply',
+            'nodes' => [
+                ['icon' => 'depot', 'label' => 'Depot'],
+                ['icon' => 'truck', 'label' => 'Transport'],
+                ['icon' => 'pump', 'label' => 'Station'],
+                ['icon' => 'customer', 'label' => 'Customer'],
+            ],
         ],
         [
             'eyebrow' => 'Community',
-            'title' => 'Building a more sustainable future through responsible business practices.',
+            'title' => 'Responsibility is part of the load.',
             'text' => 'LiFoPu is committed to making a positive difference beyond its core business operations. By providing employment opportunities, supporting local communities, encouraging local participation, and contributing to economic development, we aim to build lasting relationships and create shared value for the people and communities around us.',
+            'highlights' => ['employment opportunities', 'supporting local communities', 'encouraging local participation', 'contributing to economic development', 'shared value'],
+            'visual' => 'ripple',
+            'caption' => 'Beyond our core business',
+            'nodes' => [
+                ['icon' => 'jobs', 'label' => 'Employment'],
+                ['icon' => 'homes', 'label' => 'Local communities'],
+                ['icon' => 'people', 'label' => 'Local participation'],
+                ['icon' => 'growth', 'label' => 'Economic development'],
+            ],
         ],
     ],
 

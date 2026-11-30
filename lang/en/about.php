@@ -32,7 +32,8 @@ return [
 
     'operations' => [
         'eyebrow' => 'Operations',
-        'title' => 'How our four businesses connect, from supply to market.',
+        'title' => 'Our businesses operate as one connected ecosystem, linking supply, production, and distribution.  
+Together, we transform resources into high-value products and connect them with growing markets.  .',
     ],
 
     'history' => [

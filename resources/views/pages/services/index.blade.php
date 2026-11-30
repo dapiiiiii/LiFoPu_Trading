@@ -34,6 +34,5 @@
 
     @include('partials.sections.network')
 
-    @include('partials.sections.cta')
 
 </x-layout>

@@ -12,6 +12,11 @@ foreach (config('lifopu.external_services') as $slug => $url) {
     Route::redirect("/services/$slug", $url);
 }
 
+// TEMPORARILY HIDDEN: Organizational structure (view kept in pages/about/structure.blade.php). Old links go to About
+// for now (302, temporary). To bring it back: delete this redirect and add 'structure' back to the section lists
+// here, in PageController and SeoController, the nav, the palette, and the advantage/future chapter links.
+Route::redirect('/about/structure', '/about');
+
 // The logo chapter was replaced by Operations; keep old links working.
 Route::permanentRedirect('/about/mark', '/about/operations');
 
@@ -19,7 +24,7 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/', 'home')->name('home');
     Route::get('/about', 'about')->name('about');
     Route::get('/about/{section}', 'aboutSection')
-        ->whereIn('section', ['mission', 'operations', 'history', 'advantage', 'structure', 'future'])
+        ->whereIn('section', ['mission', 'operations', 'history', 'advantage', 'future'])
         ->name('about.section');
     Route::get('/services', 'services')->name('services');
     Route::get('/services/{service}', 'service')

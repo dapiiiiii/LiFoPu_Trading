@@ -13,8 +13,9 @@
         ['url' => route('about.section', 'operations'), 'num' => '03', 'label' => __('about.operations.eyebrow'), 'is_active' => request()->is('about/operations')],
         ['url' => route('about.section', 'history'),   'num' => '04', 'label' => __('about.history.eyebrow'), 'is_active' => request()->is('about/history')],
         ['url' => route('about.section', 'advantage'), 'num' => '05', 'label' => __('about.advantage.eyebrow'), 'is_active' => request()->is('about/advantage')],
-        ['url' => route('about.section', 'structure'), 'num' => '06', 'label' => __('about.structure.eyebrow'), 'is_active' => request()->is('about/structure')],
-        ['url' => route('about.section', 'future'),    'num' => '07', 'label' => __('about.future.eyebrow'), 'is_active' => request()->is('about/future')],
+        // TEMPORARILY HIDDEN: Organizational structure. To bring it back, uncomment this line and set Future plans to '07'.
+        // ['url' => route('about.section', 'structure'), 'num' => '06', 'label' => __('about.structure.eyebrow'), 'is_active' => request()->is('about/structure')],
+        ['url' => route('about.section', 'future'),    'num' => '06', 'label' => __('about.future.eyebrow'), 'is_active' => request()->is('about/future')],
     ];
     $isActive = fn (string $route) => request()->routeIs($route) || ($route === 'about' && request()->routeIs('about.*')) || ($route === 'services' && request()->routeIs('services.*'));
 @endphp

@@ -21,7 +21,7 @@ return [
         'fuel-retail' => [
             'km' => '01',
             'title' => 'Fuel Retail Sales',
-            'summary' => 'Supply of ground fuel products through service stations.',
+            'summary' => 'Supply of ground fuel products through modern service stations.',
             'meta_description' => 'LiFoPu supplies ground fuel products through modern fuel service stations in Ethiopia.',
             'palette' => 'trading',
             'scene' => 'nozzle',
@@ -31,7 +31,7 @@ return [
             'sections' => [
                 ['title' => 'Putting Our Customers First', 'text' => 'Our service stations have earned a place among leading fuel and lubricant retailers. This growth comes from putting customers first, delivering reliable service, and making every visit count.'],
                 ['title' => 'Keeping Businesses and Communities Moving', 'text' => 'Fuel plays a part in everyday life, from transport and construction to manufacturing. Through our retail, wholesale, and bulk delivery services, we help keep businesses running and essential supplies moving.'],
-                ['title' => 'Standards at our Stations', 'text' => 'LiFoPu We care about the safety of our customers, our people, and the environment. That is why we continue to improve our stations, raise service standards, and invest in better facilities.'],
+                ['title' => 'Standards at our Stations', 'text' => 'We care about the safety of our customers, our people, and the environment. That is why we continue to improve our stations, raise service standards, and invest in better facilities.'],
             ],
             'moment' => ['title' => '', 'text' => ''],
         ],
@@ -73,7 +73,6 @@ return [
             'scene' => 'tanker',
             'inquiry' => 'transport',
             'hero_title' => 'We connect fuel supply to everyday needs through reliable transportation from depots to retail stations and commercial customers.',
-            'lede' => 'A fleet of bulk fuel tanker trucks moving petroleum products mainly from source depots to retail stations and commercial consumers.',
             'sections' => [
                 ['title' => 'Depot to destination', 'text' => 'Our tankers connect supply with demand: they collect petroleum products mainly at source depots and deliver them to retail stations and commercial consumers.'],
                 ['title' => 'Safety and compliance first', 'text' => 'Bulk fuel is one of the most sensitive loads on any road. Every operation is held to our Commitment to Safety and Compliance: ensuring all operations meet regulatory and safety standards.'],

@@ -24,7 +24,7 @@
             </div>
             <ol class="timeline__list">
                 @foreach ($milestones as $m)
-                    <li class="milestone milestone--{{ $m['status'] }}" data-milestone>
+                    <li class="milestone milestone--{{ $m['status'] }}" id="milestone-{{ $m['id'] }}" data-milestone>
                         <span class="milestone__marker" aria-hidden="true">
                             <span data-cal="gc">{{ $m['marker'] }}</span><span data-cal="ec" hidden>{{ $m['marker_ec'] }}</span>
                         </span>

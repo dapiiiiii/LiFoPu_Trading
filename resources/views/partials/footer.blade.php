@@ -1,8 +1,30 @@
 @use('App\Support\ServiceLink')
 @php
     $services = trans('services.items');
+    $contact = config('lifopu.contact');
+    $cta = $cta ?? true;
 @endphp
-<footer class="footer" data-sky="night">
+<footer class="footer @if ($cta) footer--cta @endif" data-sky="night">
+    {{-- Next stop: the call to action, built into the top of the footer on every page. --}}
+    @if ($cta)
+        <div class="footer__cta container">
+            <section class="fcta" data-pattern-zone data-spine-label="{{ __('common.nav.contact') }}" aria-labelledby="fcta-title">
+                <x-pattern class="fcta__pattern" scale="0.045" interactive />
+                <div class="fcta__sun" aria-hidden="true"></div>
+                <svg class="fcta__mark" viewBox="0 0 661.1 572.4" aria-hidden="true" focusable="false"><use href="#lf-mark" /></svg>
+
+                <div class="fcta__copy">
+                    <p class="fcta__eyebrow">{{ __('home.cta.eyebrow') }}</p>
+                    <h2 id="fcta-title" class="fcta__title" data-split>{{ __('home.cta.title') }}</h2>
+                    <p class="fcta__lede">{{ __('home.cta.lede') }}</p>
+                </div>
+                <div class="fcta__actions">
+                    <a href="{{ $ctaHref ?? route('team') }}" class="btn btn--light btn--lg">{{ $ctaLabel ?? __('common.actions.contact_team') }} <span aria-hidden="true">→</span></a>
+                    <a href="tel:{{ $contact['phone_href'] }}" class="btn btn--ghost-light btn--lg">{{ __('common.actions.call') }} {{ $contact['phone'] }}</a>
+                </div>
+            </section>
+        </div>
+    @endif
     <div class="footer__road" aria-hidden="true"><span></span></div>
     <div class="footer__inner container">
         <div class="footer__brand">
