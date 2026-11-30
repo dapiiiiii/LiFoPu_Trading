@@ -1,4 +1,4 @@
-// Guided inquiry builder: "What do you need?" → adapted details → contact.
+// Guided inquiry builder: "What do you need?" → contact details (the "A few details" step was removed).
 // Works as a plain form without JavaScript; with it, steps, inline validation and an honest
 // success/failure state that only appears after the server confirms.
 export function initInquiry() {
@@ -84,10 +84,18 @@ export function initInquiry() {
         }
     };
 
+    // Picking an interest with a click or tap moves straight on to "About you". Keyboard users move with
+    // Continue, because arrow keys also change the selection in a radio group.
+    let pickedByPointer = false;
+    form.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.choice')) pickedByPointer = true;
+    });
     form.addEventListener('change', (e) => {
         if (e.target.name === 'interest') {
             applyInterest();
             fieldError(e.target, '');
+            if (pickedByPointer && current === 0) setTimeout(() => show(1), 280);
+            pickedByPointer = false;
         }
     });
     form.addEventListener('input', (e) => {

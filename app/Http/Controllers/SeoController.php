@@ -9,7 +9,7 @@ class SeoController extends Controller
 {
     public function sitemap(): Response
     {
-        $aboutSections = ['mission', 'operations', 'history', 'advantage', 'future'];
+        $aboutSections = ['mission', 'operations', 'history', 'advantage'];
         $urls = collect(['home', 'about', 'services', 'sustainability', 'contact', 'team', 'privacy'])
             ->map(fn (string $name) => route($name))
             ->merge(collect($aboutSections)->map(fn (string $sec) => route('about.section', $sec)))

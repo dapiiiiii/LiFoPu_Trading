@@ -254,7 +254,35 @@
         .page-hero .scene--nozzle .nz__subject { translate: none; }
     }
 
-    /* --- History: four milestone prints fanned like a hand of photos --- */
+    /* --- Sustainability: turbines turn, the lane line runs, panels glint, trees sway, birds and leaves drift --- */
+    .scene--sustain .su__blades { animation: su-turn var(--s) linear infinite; }
+    .scene--sustain .su__rays { transform-origin: 1000px 450px; animation: su-turn 120s linear infinite; }
+    .scene--sustain .su__lane { animation: su-lane 1.6s linear infinite; }
+    .scene--sustain .su__shine { animation: su-shine 6s ease-in-out infinite; }
+    .scene--sustain .su__tree { animation: su-sway var(--d) ease-in-out infinite alternate; }
+    .scene--sustain .su__cloud { animation: su-drift var(--d) linear var(--o) infinite; }
+    .scene--sustain .su__birds { animation: su-fly 38s linear infinite; }
+    .scene--sustain .su__bolt { animation: su-pulse 2.4s ease-in-out infinite; }
+    .scene--sustain .su__leaves ellipse { opacity: 0; animation: su-leaf 9s linear calc(var(--i) * -1.5s) infinite; }
+    @keyframes su-turn { to { rotate: 360deg; } }
+    @keyframes su-lane { to { stroke-dashoffset: -52; } }
+    @keyframes su-shine { 0%, 100% { translate: 0 0; opacity: 0; } 15% { opacity: 1; } 60% { translate: 300px 0; opacity: 0; } }
+    @keyframes su-sway { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
+    @keyframes su-drift { from { translate: -200px 0; } to { translate: 1800px 0; } }
+    @keyframes su-fly { from { translate: -120px 0; } to { translate: 1750px -80px; } }
+    @keyframes su-pulse { 50% { opacity: .35; } }
+    @keyframes su-leaf {
+        0% { translate: 0 0; rotate: 0deg; opacity: 0; }
+        10% { opacity: .9; }
+        100% { translate: 160px 520px; rotate: 300deg; opacity: 0; }
+    }
+    /* Leaves rotate about their own centre. */
+    .scene--sustain .su__leaves ellipse { transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: reduce) {
+        .scene--sustain :is(.su__blades, .su__rays, .su__lane, .su__shine, .su__tree, .su__cloud, .su__birds, .su__bolt, .su__leaves ellipse) { animation: none; }
+    }
+
+    /* --- History: three milestone prints fanned like a hand of photos; each opens its milestone in a pop-up --- */
     .scene--milestones {
         container-type: size;
         overflow: hidden;
@@ -269,6 +297,15 @@
             repeating-linear-gradient(135deg, rgb(198 152 34 / .06) 0 2px, transparent 2px 26px),
             #f8f2ea;
     }
+    /* The header's decorative layers sit above the scene; let clicks reach the prints and the pop-up. */
+    .page-hero:has(.scene--milestones) :is(.page-hero__shade, .page-hero__ghost) { pointer-events: none; }
+    .page-hero:has(.scene--milestones) .page-hero__content { pointer-events: none; }
+    .page-hero:has(.scene--milestones) .page-hero__content > * { pointer-events: auto; }
+    /* With a pop-up open (dark theme), the shading and the ghost word fade so the pop-up stays bright. */
+    .page-hero:has(.scene--milestones) :is(.page-hero__shade, .page-hero__ghost) { transition: opacity .45s var(--ease-out); }
+    .page-hero:has(.scene--milestones.has-panel) .page-hero__shade { opacity: .35; }
+    .page-hero:has(.scene--milestones.has-panel) .page-hero__ghost { opacity: 0; }
+
     .milestones__deck {
         /* One card width drives the whole fan; it fits the box it is in. */
         --w: min(30cqw, 52cqh);
@@ -277,11 +314,15 @@
         width: calc(var(--w) * 2.84);
         height: calc(var(--w) * 1.32);
         translate: -50% -50%;
+        transition: opacity .45s var(--ease-out), scale .6s var(--ease-out), filter .45s;
     }
     /* Full-bleed (dark theme): the fan sits on the right, clear of the title. */
     @container (min-width: 64rem) {
         .milestones__deck { --w: min(18cqw, 44cqh); left: auto; right: 6cqw; translate: 0 -46%; }
     }
+    /* While a pop-up is open the prints step back. */
+    .scene--milestones.has-panel .milestones__deck { opacity: .15; scale: .94; filter: blur(2px); pointer-events: none; }
+
     .mcard {
         position: absolute;
         top: 0;
@@ -289,6 +330,7 @@
         width: var(--w);
         margin: 0;
         padding: 6% 6% 0;
+        border: 0;
         border-radius: 4px;
         background: #fffdf9;
         box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 24px 40px -20px rgb(20 12 5 / .55);
@@ -296,20 +338,16 @@
         translate: 0 var(--y);
         display: block;
         color: inherit;
-        text-decoration: none;
+        font: inherit;
+        text-align: left;
         cursor: pointer;
         transition: top .45s var(--ease-out), box-shadow .45s var(--ease-out);
         animation: ms-in 1s var(--ease-out) both, ms-float 7s ease-in-out infinite alternate;
         animation-delay: calc(var(--i) * 160ms + 250ms), calc(var(--i) * -1.7s);
     }
-    /* Each print links to its timeline entry: it lifts to the front on hover. */
     /* Hover lifts the print in place; it does not come to the front, so it never covers the print beside it. */
-    .mcard:hover { top: -14px; box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 34px 50px -18px rgb(20 12 5 / .6); }
-    .mcard__fig { margin: 0; }
-    /* The header's decorative layers sit above the scene; let clicks reach the prints. */
-    .page-hero:has(.scene--milestones) :is(.page-hero__shade, .page-hero__ghost) { pointer-events: none; }
-    .page-hero:has(.scene--milestones) .page-hero__content { pointer-events: none; }
-    .page-hero:has(.scene--milestones) .page-hero__content > * { pointer-events: auto; }
+    .mcard:hover, .mcard:focus-visible { top: -14px; box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 34px 50px -18px rgb(20 12 5 / .6); }
+    .mcard:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
     /* A strip of tape holding each print. */
     .mcard::before {
         content: '';
@@ -321,10 +359,9 @@
         background: rgb(226 181 74 / .55);
         box-shadow: 0 1px 2px rgb(0 0 0 / .08);
     }
-    .mcard__pic { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 2px; }
+    .mcard__pic { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 2px; }
     .mcard__pic svg { display: block; width: 100%; height: 100%; }
-    /* Year over label, left-aligned: the next print covers the right quarter of each card. */
-    .mcard figcaption {
+    .mcard__cap {
         display: flex;
         flex-direction: column;
         gap: .25em;
@@ -333,11 +370,111 @@
         color: #2a2622;
         font-size: clamp(.5rem, calc(var(--w) * .07), 1.05rem);
     }
-    .mcard figcaption b { font-weight: 500; font-size: 2em; line-height: 1; color: var(--ignite); }
-    .mcard figcaption span { max-width: 88%; font-weight: 500; letter-spacing: .12em; line-height: 1.2; text-transform: uppercase; color: #4a433c; }
+    .mcard__cap b { font-weight: 500; font-size: 2em; line-height: 1; color: var(--ignite); }
+    .mcard__cap span { max-width: 88%; font-weight: 500; letter-spacing: .12em; line-height: 1.2; text-transform: uppercase; color: #4a433c; }
     @keyframes ms-in { from { opacity: 0; scale: .85; } }
     @keyframes ms-float { to { transform: translateY(-7px); } }
+
+    /* The pop-up: a large print that fills the box, picture beside the milestone's story. */
+    .mpanel {
+        position: absolute;
+        inset: 4cqh 4cqw;
+        z-index: 3;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(1.25rem, 4cqw, 3rem);
+        padding: clamp(1.25rem, 5cqw, 3rem);
+        overflow: auto;
+        border-radius: clamp(.75rem, 2cqw, 1.25rem);
+        background:
+            radial-gradient(70% 60% at 100% 0%, rgb(246 178 110 / .22), transparent 70%),
+            #fffdf9;
+        box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 40px 80px -30px rgb(20 12 5 / .65);
+        color: #2a2622;
+        transform-origin: 50% 60%;
+    }
+    .mpanel[hidden] { display: none; }
+    .mpanel.is-open { animation: ms-pop .6s var(--ease-out) both; }
+    @keyframes ms-pop { from { opacity: 0; scale: .9; translate: 0 18px; } }
+    /* Full-bleed (dark theme): the pop-up sits on the right, beside the title. */
+    @container (min-width: 64rem) {
+        .mpanel { inset: 14cqh 5cqw 12cqh auto; width: min(54rem, 58cqw); }
+    }
+    .mpanel__pic {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        padding: 4%;
+        rotate: -2deg;
+        background: #ffffff;
+        box-shadow: 0 1px 0 rgb(0 0 0 / .05), 0 24px 44px -20px rgb(20 12 5 / .55);
+    }
+    .mpanel__pic::before {
+        content: '';
+        position: absolute;
+        top: -.7rem; left: 50%;
+        z-index: 1;
+        width: 34%; height: 1.4rem;
+        translate: -50% 0;
+        rotate: 2deg;
+        background: rgb(226 181 74 / .6);
+    }
+    .mpanel__pic svg { display: block; width: 100%; height: 100%; }
+    .mpanel.is-open .mpanel__pic svg { animation: ms-drift 9s ease-in-out infinite alternate; }
+    @keyframes ms-drift { to { transform: scale(1.06) translate(-1.5%, -1%); } }
+    .mpanel__pic { overflow: hidden; }
+    .mpanel__body { display: grid; gap: .55rem; align-content: center; }
+    .mpanel__marker { font: 500 clamp(2.6rem, 7cqw, 4.75rem)/.85 var(--font-display); color: var(--ignite); }
+    .mpanel__date { margin: .35rem 0 0; font: 600 .8rem/1 var(--font-display); letter-spacing: .24em; text-transform: uppercase; color: #8a5a10; }
+    .mpanel__title { margin: 0; font: 500 clamp(1.5rem, 3.4cqw, 2.4rem)/1.05 var(--font-display); color: #14110f; }
+    .mpanel__text { margin: .2rem 0 0; font-size: clamp(.95rem, 1.6cqw, 1.08rem); line-height: 1.6; color: #3b352f; }
+    .mpanel__nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        margin-top: .9rem;
+        padding-top: .9rem;
+        border-top: 1px dashed rgb(176 138 62 / .5);
+    }
+    .mpanel__step {
+        padding: .55rem .9rem;
+        border: 1px solid rgb(20 17 15 / .18);
+        border-radius: 999px;
+        background: transparent;
+        color: #2a2622;
+        font: 500 .8rem/1 var(--font-display);
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color .2s, color .2s, border-color .2s;
+    }
+    .mpanel__step:hover, .mpanel__step:focus-visible { background: var(--ignite); border-color: var(--ignite); color: #fff; }
+    .mpanel__count { font: 500 .8rem/1 var(--font-display); letter-spacing: .2em; color: #8a837b; }
+    .mpanel__close {
+        position: absolute;
+        top: .75rem; right: .75rem;
+        display: grid; place-items: center;
+        width: 2.5rem; height: 2.5rem;
+        border: 0;
+        border-radius: 50%;
+        background: #14110f;
+        color: #fff;
+        cursor: pointer;
+        transition: background-color .2s, rotate .3s var(--ease-out);
+    }
+    .mpanel__close svg { width: 1.1rem; }
+    .mpanel__close:hover, .mpanel__close:focus-visible { background: var(--ignite); rotate: 90deg; }
+    :is(.mpanel__step, .mpanel__close):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    /* Small boxes (phones): the story only; the print they tapped already showed the picture. */
+    @container (max-width: 34rem) {
+        .mpanel { grid-template-columns: 1fr; align-items: start; inset: 0; border-radius: 0; padding: 1.25rem 1.25rem 1rem; }
+        .mpanel__pic { display: none; }
+        .mpanel__marker { font-size: 2.4rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-        .mcard { animation: none; }
+        .mcard, .mpanel.is-open, .mpanel.is-open .mpanel__pic svg { animation: none; }
+        .milestones__deck { transition: none; }
     }
 }

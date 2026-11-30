@@ -1,8 +1,7 @@
 <x-layout :title="__('about.history.eyebrow').' | '.config('lifopu.company.name')" :description="__('about.meta_description')" page="about">
 
-    <x-page-hero :eyebrow="__('about.eyebrow')" :title="__('about.history.eyebrow')" scene="milestones" ghost="Journey" />
+    <x-page-hero :eyebrow="__('about.eyebrow')" :title="__('about.history.eyebrow')" scene="milestones" ghost="Journey" :interactive="true" />
 
-    @include('partials.sections.timeline', ['hideHeading' => true])
 
 
     @include('partials.about-chapter-nav', [

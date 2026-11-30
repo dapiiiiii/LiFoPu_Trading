@@ -40,8 +40,9 @@ return [
         'learn_more' => 'Learn more',
         'explore' => 'Explore',
         'back_home' => 'Back to the road home',
-        'read_diagram' => 'Read this diagram as text',
+        'read_diagram' => '',
         'call' => 'Call',
+        'close' => 'Close',
         'email' => 'Email',
     ],
 

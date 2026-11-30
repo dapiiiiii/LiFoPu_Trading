@@ -9,9 +9,11 @@
     'ghost' => null,
     'km' => null,
     'caption' => null,
+    // True when the scene holds controls (History prints): it is then not hidden from assistive tech.
+    'interactive' => false,
 ])
 <section {{ $attributes->merge(['class' => "page-hero page-hero--{$tone}"]) }} data-sky="{{ $tone === 'light' ? 'morning' : 'dawn' }}" data-spine-label="{{ $eyebrow }}" data-page-hero aria-labelledby="page-title">
-    <div class="page-hero__scene" aria-hidden="true" data-page-hero-scene>
+    <div class="page-hero__scene" @unless ($interactive) aria-hidden="true" @endunless data-page-hero-scene>
         @include('partials.scenes.'.$scene, $sceneData)
     </div>
     <div class="page-hero__shade" aria-hidden="true"></div>

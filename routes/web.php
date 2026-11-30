@@ -17,6 +17,11 @@ foreach (config('lifopu.external_services') as $slug => $url) {
 // here, in PageController and SeoController, the nav, the palette, and the advantage/future chapter links.
 Route::redirect('/about/structure', '/about');
 
+// REMOVED: Future plans (view kept in pages/about/future.blade.php). Old links go to About. To bring it back: delete this
+// redirect, add 'future' back to the section lists here and in PageController and SeoController, and restore the
+// nav, palette and advantage chapter links (marked REMOVED).
+Route::redirect('/about/future', '/about');
+
 // The logo chapter was replaced by Operations; keep old links working.
 Route::permanentRedirect('/about/mark', '/about/operations');
 
@@ -24,7 +29,7 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/', 'home')->name('home');
     Route::get('/about', 'about')->name('about');
     Route::get('/about/{section}', 'aboutSection')
-        ->whereIn('section', ['mission', 'operations', 'history', 'advantage', 'future'])
+        ->whereIn('section', ['mission', 'operations', 'history', 'advantage'])
         ->name('about.section');
     Route::get('/services', 'services')->name('services');
     Route::get('/services/{service}', 'service')

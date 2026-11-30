@@ -7,7 +7,9 @@
 **{{ $inquiry->reference }}** · {{ $inquiry->interestLabel() }}<br>
 {{ $inquiry->subject }}
 
+@if (filled($inquiry->message))
 {{ $inquiry->message }}
+@endif
 </x-mail::panel>
 
 {{ config('lifopu.company.name') }}<br>

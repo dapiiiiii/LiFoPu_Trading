@@ -1,6 +1,6 @@
 <x-layout :title="__('sustainability.meta_title')" :description="__('sustainability.meta_description')" page="sustainability">
 
-    <x-page-hero :eyebrow="__('sustainability.eyebrow')" :title="__('sustainability.title')" scene="horizon" tone="light" />
+    <x-page-hero :eyebrow="__('sustainability.eyebrow')" :title="__('sustainability.title')" scene="sustain" tone="light" />
 
     {{-- Commitments first: operations, then community, in the company's own wording, each with its own illustration. --}}
     <section class="section commitments" data-sky="dusk" data-spine-label="{{ __('sustainability.commitments.0.eyebrow') }}" aria-label="{{ __('sustainability.commitments.0.eyebrow') }}">

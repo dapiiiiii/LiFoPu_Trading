@@ -17,6 +17,19 @@ class InquiryRequest extends FormRequest
         return true;
     }
 
+    /**
+     * The form no longer asks for a subject: it follows the chosen interest (e.g. "Lubricants inquiry").
+     */
+    protected function prepareForValidation(): void
+    {
+        if (blank($this->input('subject')) && is_string($this->input('interest'))) {
+            $subject = trans('contact.subjects.'.$this->input('interest'));
+            if (is_string($subject) && $subject !== 'contact.subjects.'.$this->input('interest')) {
+                $this->merge(['subject' => $subject]);
+            }
+        }
+    }
+
     public function rules(): array
     {
         $options = trans('contact.options');
@@ -28,7 +41,8 @@ class InquiryRequest extends FormRequest
             'email' => ['required', 'string', 'email:filter', 'max:190'],
             'phone' => ['nullable', 'string', 'max:40', 'regex:/^[0-9+()\-\s.]{7,40}$/'],
             'subject' => ['required', 'string', 'min:3', 'max:160'],
-            'message' => ['required', 'string', 'min:10', 'max:5000'],
+            // Optional since the "A few details" step was removed from the form.
+            'message' => ['nullable', 'string', 'max:5000'],
             'privacy' => ['accepted'],
 
             'details' => ['nullable', 'array'],

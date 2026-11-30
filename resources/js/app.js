@@ -11,6 +11,7 @@ import { initSpine } from './modules/spine.js';
 import { initHero } from './modules/hero.js';
 import { initRoadside } from './modules/roadside.js';
 import { initMoments } from './modules/moments.js';
+import { initMilestones } from './modules/milestones.js';
 import { initOil } from './modules/oil.js';
 import { initPalette } from './modules/palette.js';
 import { initSettings } from './modules/settings.js';
@@ -35,6 +36,7 @@ function boot() {
     initHero();
     initRoadside();
     initMoments();
+    initMilestones();
     initJourneyTitle();
     initOil();
     initSpine(ctx);

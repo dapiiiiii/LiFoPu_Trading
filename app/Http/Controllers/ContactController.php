@@ -38,7 +38,8 @@ class ContactController extends Controller
     {
         try {
             $inquiry = Inquiry::create([
-                ...$request->safe()->only(['interest', 'name', 'organization', 'email', 'phone', 'subject', 'message']),
+                ...$request->safe()->only(['interest', 'name', 'organization', 'email', 'phone', 'subject']),
+                'message' => (string) $request->validated('message'),
                 'details' => $request->details() ?: null,
                 'ip_address' => $request->ip(),
                 'user_agent' => substr((string) $request->userAgent(), 0, 255),

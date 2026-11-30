@@ -16,7 +16,9 @@
 | Received | {{ $inquiry->created_at->format('j M Y, H:i') }} |
 </x-mail::table>
 
+@if (filled($inquiry->message))
 {{ $inquiry->message }}
+@endif
 
 Reply to this email to answer {{ $inquiry->name }} directly.
 </x-mail::message>

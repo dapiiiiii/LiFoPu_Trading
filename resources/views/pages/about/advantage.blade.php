@@ -37,9 +37,9 @@
         'prevUrl'   => route('about.section', 'history'),
         'prevNum'   => 'Chapter 04',
         'prevLabel' => __('about.history.eyebrow'),
-        'nextUrl'   => route('about.section', 'future'), // TEMPORARILY: was 'structure' (Chapter 06)
-        'nextNum'   => 'Chapter 06',
-        'nextLabel' => __('about.future.eyebrow'),
+        'nextUrl'   => route('about'), // REMOVED: Future plans; Competitive advantage is now the last chapter
+        'nextNum'   => 'Chapter 01',
+        'nextLabel' => __('about.overview.eyebrow'),
     ])
 
 </x-layout>

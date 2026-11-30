@@ -9,7 +9,8 @@
             ['label' => __('about.advantage.eyebrow'), 'href' => route('about.section', 'advantage'), 'keywords' => 'competitive advantage strengths'],
             // TEMPORARILY HIDDEN: Organizational structure.
             // ['label' => __('about.structure.eyebrow'), 'href' => route('about.section', 'structure'), 'keywords' => 'organizational structure management chart org'],
-            ['label' => __('about.future.eyebrow'), 'href' => route('about.section', 'future'), 'keywords' => 'future plans ev charging modern service stations'],
+            // REMOVED: Future plans.
+            // ['label' => __('about.future.eyebrow'), 'href' => route('about.section', 'future'), 'keywords' => 'future plans ev charging modern service stations'],
             ['label' => __('common.nav.services'), 'href' => route('services'), 'keywords' => 'products'],
             ['label' => __('common.nav.sustainability'), 'href' => route('sustainability'), 'keywords' => 'safety compliance environment ev'],
             ['label' => __('common.nav.contact'), 'href' => route('contact'), 'keywords' => 'phone email address office location'],

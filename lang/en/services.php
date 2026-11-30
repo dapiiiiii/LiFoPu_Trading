@@ -45,7 +45,7 @@ return [
             'scene' => 'oil',
             'inquiry' => 'lubricants',
             'hero_title' => 'Protection for every machine that moves.',
-            'lede' => 'An authorized distributor of Caltex lubricants, supplying automotive and industrial lubricants through wholesale and retail channels.',
+            'lede' => 'An Exclusive Distributor of Emarat Lubricants and authorized sub-distributor of Caltex Lubricants, supplying automotive and industrial lubricants through wholesale and retail channels.',
             'sections' => [
                 ['title' => 'Authorized sub-distributor of Caltex', 'text' => 'LiFoPu distributes Caltex automotive and industrial lubricants through wholesale and retail channels, backed by a dedicated lubricants team of sales representatives and store keepers.'],
                 ['title' => 'The channels we supply', 'text' => 'Gas stations, sub-distributors, resellers and lube shops; automotive garages and machine workshops; transport owners and operators; and industrial customers.'],

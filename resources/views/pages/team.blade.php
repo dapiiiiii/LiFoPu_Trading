@@ -43,7 +43,6 @@
 
                     <ol class="inquiry__progress" aria-hidden="true" data-inquiry-progress>
                         <li data-active>{{ $s['need'] }}</li>
-                        <li>{{ $s['details'] }}</li>
                         <li>{{ $s['you'] }}</li>
                     </ol>
                     <p class="sr-only" aria-live="polite" data-step-status></p>
@@ -75,30 +74,10 @@
                         </div>
                     </fieldset>
 
-                    {{-- Step 2 --}}
-                    <fieldset class="inquiry__step" data-step="2">
-                        <legend class="inquiry__legend">{{ $s['details'] }}</legend>
-                        <div class="field-grid">
-                            <x-field name="customer_type" :label="$f['customer_type']" :options="$o['customer_type']" for="fuel lubricants" detail class="field--wide" />
-                            <x-field name="volume" :label="$f['volume']" :hint="$f['volume_hint']" for="fuel lubricants transport coffee" detail />
-                            <x-field name="location" :label="$f['location']" for="fuel lubricants" detail />
-                            <x-field name="origin" :label="$f['origin']" for="transport" detail />
-                            <x-field name="destination" :label="$f['destination']" for="transport" detail />
-                            <x-field name="schedule" :label="$f['schedule']" for="transport" detail />
-                            <x-field name="grade" :label="$f['grade']" :options="$o['grade']" for="coffee" detail />
-                            <x-field name="market" :label="$f['market']" for="coffee" detail />
-                            <x-field name="partner_type" :label="$f['partner_type']" :options="$o['partner_type']" for="partnership" detail />
-                            <x-field name="subject" :label="$f['subject']" required class="field--wide" />
-                            <x-field name="message" :label="$f['message']" type="textarea" required class="field--wide" />
-                        </div>
-                        <div class="inquiry__nav">
-                            <button type="button" class="btn btn--ghost" data-step-back>{{ $s['back'] }}</button>
-                            <button type="button" class="btn btn--primary" data-step-next>{{ $s['next'] }} <span aria-hidden="true">→</span></button>
-                        </div>
-                    </fieldset>
 
-                    {{-- Step 3 --}}
-                    <fieldset class="inquiry__step" data-step="3">
+                    {{-- Step 2 (the "A few details" step was removed; the subject now follows the chosen interest) --}}
+                    <input type="hidden" name="subject" value="{{ old('subject', $preset ? trans('contact.subjects.'.$preset) : '') }}">
+                    <fieldset class="inquiry__step" data-step="2">
                         <legend class="inquiry__legend">{{ $s['you'] }}</legend>
                         <div class="field-grid">
                             <x-field name="name" :label="$f['name']" required autocomplete="name" />
