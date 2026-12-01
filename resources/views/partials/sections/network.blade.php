@@ -73,16 +73,7 @@
                     <circle cx="190" r="7" class="net__legend-ext" /><text x="206" y="5">Supply partner or market</text>
                 </g>
             </svg>
-            <figcaption>
-                <details class="network__text">
-                    <summary>{{ __('common.actions.read_diagram') }}</summary>
-                    <ol>
-                        @foreach (trans('home.network.text') as $line)
-                            <li><x-logo variant="mark" title="" class="network__bullet" /><span>{{ $line }}</span></li>
-                        @endforeach
-                    </ol>
-                </details>
-            </figcaption>
+            {{-- REMOVED: the "Read the diagram" text list under the map. The lines still describe it for screen readers (<desc>). --}}
         </figure>
     </div>
 </section>

@@ -65,6 +65,7 @@ return [
         'phone_hint' => 'Include the country code, e.g. +251',
         'subject' => 'Subject',
         'message' => 'Message',
+        'message_hint' => 'Optional. Tell us a little about what you need.',
         'privacy' => 'I agree that LiFoPu may use these details to respond to my inquiry, as described in the :link.',
         'privacy_link' => 'Privacy Policy',
         'customer_type' => 'Which best describes you?',

@@ -251,7 +251,7 @@
         </g>
 
         {{-- Fuel going in: a warm glow pulses in the filler and vapour rises off it --}}
-        <circle class="nz__inflow" cx="{{ $fx }}" cy="{{ $fy }}" r="34" fill="url(#nz-inglow)" />
+        <circle class="nz__inflow" cx="{{ $fx }}" cy="{{ $fy }}" r="44" fill="url(#nz-inglow)" />
         <g class="nz__vapor" fill="none" stroke="#fff0dc" stroke-width="3" stroke-linecap="round">
             @foreach ([-16, 2, 18] as $i => $dx)
                 <path d="M{{ $fx + $dx }} {{ $fy - 30 }}q-7-11 0-22q7-11 0-22" style="--i: {{ $i }}" />

@@ -88,12 +88,9 @@
     --accent-ink-dark: var(--gold-tint);
 }
 
+/* Transport keeps Pulse Orange and a touch of navy in its lines, but its text and buttons use the brand orange. */
 [data-palette='transport'] {
     --accent: var(--pulse);
     --accent-2: var(--navy);
-    --accent-ink-light: var(--navy);
     --accent-ink-dark: #ff8a4a;
-    --btn-accent: var(--navy);
-    --btn-accent-hover: #00005a;
-    --btn-accent-fg: #ffffff;
 }

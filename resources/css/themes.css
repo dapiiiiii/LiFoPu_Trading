@@ -179,7 +179,6 @@
     [data-theme='light'] .page-hero .eyebrow--light { color: #4a433c; }
     [data-theme='light'] .page-hero__lede { color: #3b352f; }
     [data-theme='light'] .page-hero__statement { color: var(--ignite-shade-2); }
-    [data-theme='light'] [data-palette='transport'] .page-hero__statement { color: var(--navy); }
     [data-theme='light'] [data-palette='gold'] .page-hero__statement { color: var(--gold-ink); }
     [data-theme='light'] .page-hero .btn--ghost-light { --btn-fg: var(--ink); --btn-bd: rgb(20 17 15 / .25); }
     [data-theme='light'] .page-hero__caption { right: calc(var(--gutter) + 1.75rem); bottom: 3.25rem; }

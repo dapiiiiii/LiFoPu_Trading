@@ -81,9 +81,9 @@
                         <legend class="inquiry__legend">{{ $s['you'] }}</legend>
                         <div class="field-grid">
                             <x-field name="name" :label="$f['name']" required autocomplete="name" />
-                            <x-field name="organization" :label="$f['organization']" :hint="$f['organization_hint']" autocomplete="organization" />
                             <x-field name="email" :label="$f['email']" type="email" required autocomplete="email" />
-                            <x-field name="phone" :label="$f['phone']" type="tel" :hint="$f['phone_hint']" autocomplete="tel" />
+                            <x-field name="phone" :label="$f['phone']" type="tel" :hint="$f['phone_hint']" autocomplete="tel" class="field--wide" />
+                            <x-field name="message" :label="$f['message']" type="textarea" :hint="$f['message_hint']" class="field--wide" />
                         </div>
                         <div class="field field--check {{ $errors->has('privacy') ? 'field--invalid' : '' }}" data-field="privacy">
                             <input type="checkbox" id="f-privacy" name="privacy" value="1" required @checked(old('privacy')) aria-describedby="f-privacy-error">

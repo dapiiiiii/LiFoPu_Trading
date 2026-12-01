@@ -143,7 +143,6 @@
         font: 300 clamp(1.6rem, 1rem + 2.2vw, 2.75rem)/1.1 var(--font-display);
         color: #ffd3b0;
     }
-    [data-palette='transport'] .page-hero__statement { color: #c9c9ff; }
     [data-palette='gold'] .page-hero__statement { color: #f1d690; }
     .page-hero__lede { max-width: 36rem; margin: 1.5rem 0 0; font-size: var(--fs-lead); line-height: 1.55; color: rgb(246 241 234 / .84); }
     .page-hero--light .page-hero__lede { color: #3b352f; }
@@ -351,17 +350,18 @@
 
     .milestones__deck {
         /* One card width drives the whole fan; it fits the box it is in. */
-        --w: min(30cqw, 52cqh);
+        /* Four prints, each stepping .82 of a card to the right: 3 x .82 + 1 = 3.46 card widths. */
+        --w: min(24.5cqw, 46cqh);
         position: absolute;
         top: 50%; left: 50%;
-        width: calc(var(--w) * 2.84);
+        width: calc(var(--w) * 3.46);
         height: calc(var(--w) * 1.32);
         translate: -50% -50%;
         transition: opacity .45s var(--ease-out), scale .6s var(--ease-out), filter .45s;
     }
     /* Full-bleed (dark theme): the fan sits on the right, clear of the title. */
     @container (min-width: 64rem) {
-        .milestones__deck { --w: min(18cqw, 44cqh); left: auto; right: 6cqw; translate: 0 -46%; }
+        .milestones__deck { --w: min(14.8cqw, 40cqh); left: auto; right: 5cqw; translate: 0 -46%; }
     }
     /* While a pop-up is open the prints step back. */
     .scene--milestones.has-panel .milestones__deck { opacity: .15; scale: .94; filter: blur(2px); pointer-events: none; }
@@ -369,7 +369,7 @@
     .mcard {
         position: absolute;
         top: 0;
-        left: calc(var(--i) * var(--w) * .92);
+        left: calc(var(--i) * var(--w) * .82);
         width: var(--w);
         margin: 0;
         padding: 6% 6% 0;

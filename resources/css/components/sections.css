@@ -200,11 +200,17 @@
         height: 260%;
         transform-origin: 50% 100%;
         transform: rotateX(86deg);
-        background:
-            repeating-linear-gradient(to bottom, var(--jt-grid) 0 2px, transparent 2px 120px),
-            repeating-linear-gradient(to right, var(--jt-grid) 0 2px, transparent 2px 160px);
-        background-position: 0 0, center 0;
+        overflow: hidden;
+        background: repeating-linear-gradient(to right, var(--jt-grid) 0 2px, transparent 2px 160px) center 0;
         mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+    }
+    /* The cross lines and the lane dashes move with transform (GPU), not background-position (a repaint every frame). */
+    .journey-title__ground::before {
+        content: '';
+        position: absolute;
+        inset: -120px 0 0;
+        background: repeating-linear-gradient(to bottom, var(--jt-grid) 0 2px, transparent 2px 120px);
+        will-change: transform;
         animation: jt-drive var(--jt-speed) linear infinite;
     }
     .journey-title__road {
@@ -212,19 +218,21 @@
         left: 50%; top: 0; bottom: 0;
         width: 10rem;
         translate: -50% 0;
+        overflow: hidden;
         border-inline: 3px solid var(--jt-edge);
         background: var(--jt-surface);
     }
     .journey-title__road::before {
         content: '';
         position: absolute;
-        left: 50%; top: 0; bottom: 0;
+        left: 50%; top: -120px; bottom: 0;
         width: 8px;
         translate: -50% 0;
         background: repeating-linear-gradient(to bottom, var(--jt-lane) 0 60px, transparent 60px 120px);
+        will-change: transform;
         animation: jt-drive var(--jt-speed) linear infinite;
     }
-    @keyframes jt-drive { to { background-position: 0 120px, center 0; } }
+    @keyframes jt-drive { from { transform: translateY(0); } to { transform: translateY(120px); } }
     @keyframes jt-breathe { from { opacity: .7; scale: .94; } to { opacity: 1; scale: 1.04; } }
 
     /* Copy */
@@ -251,7 +259,7 @@
         height: .06em;
         background: repeating-linear-gradient(90deg, var(--accent) 0 .4em, transparent .4em .65em);
         transform-origin: left;
-        transition: transform 1.2s var(--ease-out) .4s;
+        transition: transform .7s var(--ease-out) .15s;
         animation: jt-lane 1.4s linear infinite;
     }
     @keyframes jt-lane { to { background-position: .65em 0; } }
@@ -261,7 +269,8 @@
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
-        animation: jt-shine 8s ease-in-out infinite alternate;
+        /* One sweep there and back, then it rests: a gradient on clipped text repaints the whole word each frame. */
+        animation: jt-shine 3s ease-in-out 2 alternate;
     }
     @keyframes jt-shine { to { background-position: 100% 0; } }
 
@@ -287,7 +296,7 @@
     .journey-route::after {
         background: linear-gradient(90deg, var(--accent), var(--accent-2));
         transform-origin: left;
-        transition: transform 1.8s var(--ease-road) .3s;
+        transition: transform .9s var(--ease-road) .1s;
     }
     .journey-route__stop {
         position: relative;
@@ -296,8 +305,8 @@
         align-items: center;
         gap: .35rem;
         padding-top: 2rem;
-        transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
-        transition-delay: calc(var(--i) * 220ms + 400ms);
+        transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+        transition-delay: calc(var(--i) * 90ms + 100ms);
     }
     .journey-route__stop::before {
         content: '';
@@ -339,7 +348,7 @@
         .journey-title__road { width: 7rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-        .journey-title__sun, .journey-title__ground, .journey-title__road::before,
+        .journey-title__sun, .journey-title__ground::before, .journey-title__road::before,
         .journey-title__from::after, .journey-title__to, .journey-route__stop:last-child::after { animation: none; }
     }
 

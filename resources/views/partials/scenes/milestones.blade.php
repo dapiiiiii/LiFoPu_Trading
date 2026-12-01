@@ -1,10 +1,10 @@
-{{-- History: three illustrated prints, one per milestone, fanned like a hand of photos. Each print is a button that
+{{-- History: four illustrated prints, one per milestone, fanned like a hand of photos. Each print is a button that
      opens its milestone (company.timeline) in a pop-up filling the picture box, with previous / next and close.
      Behaviour: resources/js/modules/milestones.js. --}}
 @php
-    $stops = array_slice(trans('home.glance.route'), 0, 3);
+    $stops = trans('home.glance.route');
     $timeline = collect(trans('company.timeline'))->keyBy('id');
-    $tilt = [[-6, 4], [1, -3], [6, 4]];
+    $tilt = [[-6, 4], [-1, -3], [4, 3], [7, -2]];
     $count = count($stops);
 @endphp
 <div class="scene scene--milestones" data-milestones>

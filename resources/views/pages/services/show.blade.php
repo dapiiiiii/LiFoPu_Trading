@@ -12,41 +12,25 @@
         </div>
     </x-page-hero>
 
-    {{-- At a glance: profile wording + facts. Services without facts skip it. --}}
-    @isset($item['facts'])
-    <section class="section svc-summary" data-sky="morning" data-spine-label="{{ $labels['at_a_glance'] }}" aria-labelledby="summary-title">
-        <div class="container svc-summary__grid">
-            <div class="panel panel--quote" data-reveal>
-                <svg class="panel__watermark" viewBox="0 0 661.1 572.4" aria-hidden="true"><use href="#lf-mark" /></svg>
-                <p class="eyebrow" id="summary-title">{{ $labels['at_a_glance'] }}</p>
-                <p>{{ $item['summary'] }}</p>
-            </div>
-            <dl class="fact-stack">
-                @foreach ($item['facts'] as $fact)
-                    <div class="panel panel--fact" data-reveal>
-                        <dt>{{ $fact['label'] }}</dt>
-                        <dd>{{ $fact['value'] }}</dd>
-                    </div>
-                @endforeach
-            </dl>
-        </div>
+    {{-- REMOVED: the "At a glance" summary card and the fact cards (Brand, Channels, Range). The wording stays in
+         lang/en/services.php ('summary', 'facts'). Only the product pictures remain in this section. --}}
+    @isset($item['gallery'])
+    <section class="section svc-summary" data-sky="morning" data-spine-label="{{ $labels['at_a_glance'] }}">
 
         {{-- Product pictures: a photo from the service bay, then the range on a lit shelf. --}}
-        @isset($item['gallery'])
-            <div class="container svc-gallery">
-                @php $photo = $item['gallery']['photo']; $range = $item['gallery']['range']; @endphp
-                <figure class="svc-gallery__photo" data-reveal>
-                    <img src="{{ asset($photo['src']) }}" width="{{ $photo['width'] }}" height="{{ $photo['height'] }}" alt="{{ $photo['alt'] }}" loading="lazy" decoding="async">
-                    <figcaption>{{ $photo['caption'] }}</figcaption>
-                </figure>
-                <figure class="svc-gallery__range" data-reveal>
-                    <div class="svc-gallery__shelf">
-                        <img src="{{ asset($range['src']) }}" width="{{ $range['width'] }}" height="{{ $range['height'] }}" alt="{{ $range['alt'] }}" loading="lazy" decoding="async">
-                    </div>
-                    <figcaption>{{ $range['caption'] }}</figcaption>
-                </figure>
-            </div>
-        @endisset
+        <div class="container svc-gallery">
+            @php $photo = $item['gallery']['photo']; $range = $item['gallery']['range']; @endphp
+            <figure class="svc-gallery__photo" data-reveal>
+                <img src="{{ asset($photo['src']) }}" width="{{ $photo['width'] }}" height="{{ $photo['height'] }}" alt="{{ $photo['alt'] }}" loading="lazy" decoding="async">
+                <figcaption>{{ $photo['caption'] }}</figcaption>
+            </figure>
+            <figure class="svc-gallery__range" data-reveal>
+                <div class="svc-gallery__shelf">
+                    <img src="{{ asset($range['src']) }}" width="{{ $range['width'] }}" height="{{ $range['height'] }}" alt="{{ $range['alt'] }}" loading="lazy" decoding="async">
+                </div>
+                <figcaption>{{ $range['caption'] }}</figcaption>
+            </figure>
+        </div>
     </section>
     @endisset
 
