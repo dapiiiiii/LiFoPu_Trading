@@ -27,7 +27,7 @@ return [
             'id' => 'continuity',
             'value' => 'Reliability and Continuity',
             'text' => 'maintaining consistent operations and service, even during challenges.',
-            'detail' => 'Integrated retail, wholesale and bulk transportation operations help keep supply reliable and operations continuous across our markets.',
+            'detail' => 'Integrated retail, wholesale and fuel bulk transportation operations help keep supply reliable and operations continuous across our markets.',
         ],
         [
             'id' => 'local',

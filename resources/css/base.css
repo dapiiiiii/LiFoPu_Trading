@@ -176,8 +176,8 @@
     .prose p { margin: 0 0 1.25em; color: var(--fg-muted); }
     .prose--lead p { font-size: var(--fs-lead); line-height: 1.6; }
     .prose--lead p:first-child { color: var(--fg); }
-    /* About overview: the paragraphs after the first are bold, in full text colour (black in light theme). */
-    .overview .prose--lead p:not(:first-child) { color: var(--fg); font-weight: 700; }
+    /* About overview: every paragraph in the same bold, full text colour (black in light theme). */
+    .overview .prose--lead p { color: var(--fg); font-weight: 700; }
     .prose h2 { margin: 2.2em 0 .6em; font: 500 1.35rem/1.2 var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
 
     .ghost-title {

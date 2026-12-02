@@ -13,7 +13,7 @@ return [
         'title' => 'Wholesale, retail and the road between.',
         'lede' => 'LiFoPu is mainly engaged in the wholesale and retail business of fuel and lubricants and in the operation of bulk fuel transportation, and has recently expanded into coffee export trading through its sister company, Lela Trading.',
         'products_title' => 'Essential inputs for daily economic life',
-        'products_text' => 'LiFoPu delivers fuel, lubricants and LPG products that serve as essential inputs for transportation, construction, manufacturing and daily economic activity. Integrated retail, wholesale and bulk transportation operations keep supply reliable and operations continuous across our markets.',
+        'products_text' => 'LiFoPu delivers fuel, lubricants and LPG products that serve as essential inputs for transportation, construction, manufacturing and daily economic activity. Integrated retail, wholesale and fuel bulk transportation operations keep supply reliable and operations continuous across our markets.',
     ],
 
     'items' => [
@@ -45,7 +45,7 @@ return [
             'scene' => 'oil',
             'inquiry' => 'lubricants',
             'hero_title' => 'Protection for every machine that moves.',
-            'lede' => 'An Exclusive Distributor of Emarat Lubricants and authorized sub-distributor of Caltex Lubricants, supplying automotive and industrial lubricants through wholesale and retail channels.',
+            'lede' => 'An Exclusive Distributor of Emarat Lubricants and an authorized sub-distributor of Caltex Lubricants, supplying automotive and industrial lubricants through wholesale and retail channels.',
             'sections' => [
                 ['title' => 'Authorized sub-distributor of Caltex', 'text' => 'LiFoPu distributes Caltex automotive and industrial lubricants through wholesale and retail channels, backed by a dedicated lubricants team of sales representatives and store keepers.'],
                 ['title' => 'The channels we supply', 'text' => 'Gas stations, sub-distributors, resellers and lube shops; automotive garages and machine workshops; transport owners and operators; and industrial customers.'],
@@ -67,15 +67,15 @@ return [
         'fuel-transportation' => [
             'km' => '03',
             'title' => 'Fuel Transportation Services',
-            'summary' => 'LiFoPu moves petroleum products safely and reliably from supply depots to service stations and businesses using our own fleet of bulk fuel tankers.',
+            'summary' => 'LiFoPu moves petroleum products safely and reliably from supply depots to service stations and businesses using its own fleet of bulk fuel tankers.',
             'meta_description' => 'LiFoPu operates bulk fuel tanker trucks transporting petroleum products from source depots to retail stations and commercial consumers in Ethiopia.',
             'palette' => 'transport',
             'scene' => 'tanker',
             'inquiry' => 'transport',
-            'hero_title' => 'We connect fuel supply to everyday needs through reliable transportation from depots to retail stations and commercial customers.',
+            'hero_title' => 'LiFoPu connects fuel supply to everyday needs through reliable transportation from depots to retail stations and commercial customers.',
             'sections' => [
-                ['title' => 'Depot to destination', 'text' => 'Our tankers connect supply with demand: they collect petroleum products mainly at source depots and deliver them to retail stations and commercial consumers.'],
-                ['title' => 'Safety and compliance first', 'text' => 'Bulk fuel is one of the most sensitive loads on any road. Every operation is held to our Commitment to Safety and Compliance: ensuring all operations meet regulatory and safety standards.'],
+                ['title' => 'Depot to destination', 'text' => 'LiFoPu’s tankers connect supply with demand: they collect petroleum products mainly at source depots and deliver them to retail stations and commercial consumers.'],
+                ['title' => 'Safety and compliance first', 'text' => 'Bulk fuel is one of the most sensitive loads on any road. Every operation is held to LiFoPu’s Commitment to Safety and Compliance: ensuring all operations meet regulatory and safety standards.'],
                 ['title' => 'Continuity under pressure', 'text' => 'Reliability and Continuity is a core value: maintaining consistent operations and service, even during challenges. Transport management, logistics supervision and a technical team keep the operation moving.'],
             ],
             // Photo slots. 'src' => null shows a marked demo frame; set it to e.g. 'images/transport/tanker.jpg'

@@ -74,7 +74,7 @@ return [
             'marker' => '2023 to date',
             'marker_ec' => '2015 to date',
             'title' => 'Petroleum, bulk transport and coffee',
-            'text' => 'LiFoPu expanded into the distribution and retailing of petroleum products: fuel, lubricants and LPG. Today it runs Petroleum Products & Distribution, Bulk Transportation from source depots, and Coffee Export through its sister company Lela Trading.',
+            'text' => 'LiFoPu expanded into the distribution and retailing of petroleum products: fuel, lubricants and LPG. Today it runs Petroleum Products Distribution, Fuel Bulk Transportation from source depots, and Coffee Export through its sister company Lela Trading.',
             'status' => 'done',
         ],
         [
@@ -84,7 +84,7 @@ return [
             'marker' => 'Now',
             'marker_ec' => 'Now',
             'title' => 'An integrated energy operation',
-            'text' => 'Four modern fuel service stations, authorized sub-distribution of Caltex lubricants, and integrated retail, wholesale and bulk transportation operations, plus coffee export trading through sister company Lela Trading.',
+            'text' => 'Modern fuel service stations, authorized sub-distribution of Caltex lubricants, and integrated retail, wholesale and fuel bulk transportation operations, plus coffee export trading through sister company Lela Trading.',
             'status' => 'done',
         ],
         [

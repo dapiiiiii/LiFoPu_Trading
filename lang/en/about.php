@@ -13,7 +13,7 @@ return [
         'eyebrow' => 'Company overview',
         'paragraphs' => [
             'LiFoPu was established in August 2013, initially as a transport company, and later transitioned into construction machinery rental. As of August 2023, LiFoPu expanded into the distribution and retailing of petroleum products, including fuel, lubricants and LPGs, which are strategic inputs for both the economic development and day-to-day life of a society.',
-            'Currently, LiFoPu operates modern fuel service stations and is an exclusive distributor of Emarat and sub-distributor of Caltex lubricants.',
+            'Currently, LiFoPu operates modern fuel service stations and is an exclusive distributor of Emarat and an authorized sub-distributor of Caltex Lubricants.',
             'With a strong and dedicated workforce and solid business performance, LiFoPu continues to grow steadily, strengthening its presence and playing its role in the development of Ethiopia’s fuel and lubricants industry.',
         ],
     ],
