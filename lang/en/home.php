@@ -29,14 +29,14 @@ return [
         'journey' => [
             ['marker' => '2013', 'lines' => ['Transport']],
             ['marker' => 'Then', 'lines' => ['Machinery rental']],
-            ['marker' => '2023 to date', 'lines' => ['Petroleum Products Distribution', 'Fuel Bulk Transportation', 'Coffee Export']],
+            ['marker' => '2023 - TODATE', 'lines' => ['Petroleum Products Distribution', 'Fuel Bulk Transportation', 'Coffee Export']],
             ['marker' => 'Future plans', 'lines' => ['Integrated energy']],
         ],
         // The History prints, from company.timeline (Company Profile 2026); 'id' matches the timeline entry each one opens.
         'route' => [
             ['id' => 'founded', 'marker' => '2013', 'label' => 'Transport'],
             ['id' => 'machinery', 'marker' => 'Then', 'label' => 'Machinery rental'],
-            ['id' => 'petroleum', 'marker' => '2023 to date', 'label' => ['Petroleum Products Distribution', 'Fuel Bulk Transportation', 'Coffee Export']],
+            ['id' => 'petroleum', 'marker' => '2023 - TODATE', 'label' => ['Petroleum Products Distribution', 'Fuel Bulk Transportation', 'Coffee Export']],
             ['id' => 'future', 'marker' => 'Future plans', 'label' => 'Integrated energy'],
         ],
         'body' => 'LiFoPu started on the road and has grown into a diverse operation spanning fuel stations, Emarat & Caltex Lubricants, Petroleum Transport, and Ethiopian Coffee through its sister company, Lela Trading.',

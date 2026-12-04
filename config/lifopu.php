@@ -39,7 +39,7 @@ return [
     'office' => [
         'main' => [
             'name' => 'Century Executive Tower',
-            'street' => 'Namibia St',
+            'street' => 'Namibia St.',
             'city' => 'Addis Ababa',
             'lat' => 9.000688,
             'lng' => 38.782609,
