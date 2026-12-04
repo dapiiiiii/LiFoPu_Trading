@@ -78,6 +78,7 @@
 
     <div class="footer__legal container">
         <p>© {{ now()->year }} {{ config('lifopu.company.name') }}. {{ __('common.footer.rights') }}</p>
+        <p class="footer__credit">{{ __('common.footer.credit') }} <a href="https://drongotechnology.com/" target="_blank" rel="noopener">Drongo Technology</a></p>
         <ul>
             <li><a href="{{ route('privacy') }}">{{ __('common.footer.privacy') }}</a></li>
             <li><a href="{{ route('sitemap') }}">{{ __('common.footer.sitemap') }}</a></li>

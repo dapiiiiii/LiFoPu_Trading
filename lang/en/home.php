@@ -86,7 +86,7 @@ return [
     'partners' => [
         'eyebrow' => 'Partners',
         'title' => 'Partnered with established names in fuel and lubricants.',
-        'lede' => 'LiFoPu partners with national and international companies.',
+        'lede' => 'LiFoPu is trusted by national and international companies.',
         'list_label' => 'Companies LiFoPu has worked with',
         'items' => [
             ['name' => 'National Oil Ethiopia', 'logo' => 'national-oil-ethiopia.png'],

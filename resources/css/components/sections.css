@@ -935,6 +935,8 @@
     .footer__legal p { margin: 0; }
     .footer__legal ul { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
     .footer__legal a { color: var(--fg-muted); }
+    .footer__credit a { color: var(--fg); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--accent); }
+    .footer__credit a:hover { color: var(--accent-text); }
     @media (max-width: 900px) { .footer__inner { grid-template-columns: 1fr 1fr; } .footer__brand { grid-column: 1 / -1; } }
     @media (max-width: 520px) { .footer__inner { grid-template-columns: 1fr; } }
 

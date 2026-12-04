@@ -103,6 +103,7 @@ return [
         'privacy' => 'Privacy Policy',
         'sitemap' => 'Sitemap',
         'rights' => 'All rights reserved.',
+        'credit' => 'Designed and Developed by',
         'top' => 'Back to top',
     ],
 
