@@ -6,7 +6,7 @@ return [
 
     'meta_title' => 'Privacy Policy | LiFoPu Trading',
     'meta_description' => 'How LiFoPu Trading collects and uses information submitted through this website.',
-
+ 
     'eyebrow' => 'Privacy Policy',
     'title' => 'Your information, handled with purpose.',
     'updated' => 'Draft, pending legal review',

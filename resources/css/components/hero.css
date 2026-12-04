@@ -415,6 +415,16 @@
     }
     .mcard__cap b { font-weight: 500; font-size: 2em; line-height: 1; color: var(--ignite); }
     .mcard__cap span { max-width: 88%; font-weight: 500; letter-spacing: .12em; line-height: 1.2; text-transform: uppercase; color: #4a433c; }
+    /* A list of sectors: each line is a bullet with a small orange diamond. */
+    .mcard__cap .mcard__item { position: relative; max-width: 94%; padding-left: 1.1em; }
+    .mcard__cap .mcard__item::before {
+        content: '';
+        position: absolute;
+        left: .15em; top: .42em;
+        width: .4em; height: .4em;
+        rotate: 45deg;
+        background: var(--ignite);
+    }
     @keyframes ms-in { from { opacity: 0; scale: .85; } }
     @keyframes ms-float { to { transform: translateY(-7px); } }
 

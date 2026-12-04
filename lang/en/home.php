@@ -85,7 +85,7 @@ return [
 
     'partners' => [
         'eyebrow' => 'Partners',
-        'title' => 'Trusted by the names that keep the region moving.',
+        'title' => 'Partnered with established names in fuel and lubricants.',
         'lede' => 'LiFoPu partners with national and international companies.',
         'list_label' => 'Companies LiFoPu has worked with',
         'items' => [

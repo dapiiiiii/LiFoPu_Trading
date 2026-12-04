@@ -14,8 +14,8 @@
                 aria-label="{{ $stop['marker'] }}: {{ $timeline[$stop['id']]['title'] }}"
                 style="--i: {{ $i }}; --r: {{ $tilt[$i][0] }}deg; --y: {{ $tilt[$i][1] }}%">
                 <span class="mcard__pic">@include('partials.scenes.milestone-pic', ['id' => $stop['id'], 'sfx' => 'card'])</span>
-                {{-- A label can be one line or a list (one line per sector). --}}
-                <span class="mcard__cap"><b>{{ $stop['marker'] }}</b>@foreach ((array) $stop['label'] as $line)<span>{{ $line }}</span>@endforeach</span>
+                {{-- A label can be one line, or a list shown as bullets (one per sector). --}}
+                <span class="mcard__cap"><b>{{ $stop['marker'] }}</b>@if (is_array($stop['label']))@foreach ($stop['label'] as $line)<span class="mcard__item">{{ $line }}</span>@endforeach @else<span>{{ $stop['label'] }}</span>@endif</span>
             </button>
         @endforeach
     </div>
