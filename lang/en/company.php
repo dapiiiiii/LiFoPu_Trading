@@ -69,9 +69,9 @@ return [
         ],
         [
             'id' => 'petroleum',
-            'gc' => 'August 2023 to date',
+            'gc' => 'August 2023 - TODATE',
             'ec' => 'Hamle to Nehase 2015 E.C. to date',
-            'marker' => '2023 to date',
+            'marker' => '2023 - TODATE',
             'marker_ec' => '2015 to date',
             'title' => 'Petroleum, bulk transport and coffee',
             'text' => 'LiFoPu expanded into the distribution and retailing of petroleum products: fuel, lubricants and LPG. Today it runs Petroleum Products Distribution, Fuel Bulk Transportation from source depots, and Coffee Export through its sister company Lela Trading.',
